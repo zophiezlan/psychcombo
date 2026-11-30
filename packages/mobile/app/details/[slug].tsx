@@ -68,6 +68,7 @@ const App = () => {
 
   return (
     <SectionList
+      contentInsetAdjustmentBehavior="automatic"
       sections={[
         {
           title: "",

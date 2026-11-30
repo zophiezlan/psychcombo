@@ -7,12 +7,6 @@
     "icon": "./assets/images/splash_icon.png",
     "scheme": "psychcombo",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
-    "splash": {
-      "image": "./assets/images/splash_icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
     "ios": {
       "userInterfaceStyle": "light",
       "supportsTablet": true,
@@ -44,7 +38,7 @@
             "usesCleartextTraffic": false
           },
           "ios": {
-            "deploymentTarget": "15.1"
+            "deploymentTarget": "16.4"
           }
         }
       ],

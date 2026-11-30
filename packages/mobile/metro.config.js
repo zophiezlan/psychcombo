@@ -7,9 +7,6 @@ const monorepoRoot = path.resolve(projectRoot, "../..");
 
 const config = getDefaultConfig(projectRoot);
 
-// Watch the entire monorepo so Metro can resolve workspace packages (e.g. "shared").
-config.watchFolders = [monorepoRoot];
-
 // Prioritise the app's own node_modules, then fall back to the monorepo root.
 // This establishes a deterministic resolution order across the workspace.
 config.resolver.nodeModulesPaths = [
