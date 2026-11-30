@@ -8,7 +8,6 @@ let main = async function () {
   const psychs = [];
   drugs.map((drugrow) => {
     let slug = linkify(drugrow);
-    console.debug(slug);
     psychs.push(`${slug}.mdx`);
   });
   const errors = [];
@@ -23,6 +22,6 @@ let main = async function () {
   } else {
     console.log("All psychoactive pages are accounted for.");
   }
-  process.exit(errors.length);
+  process.exit(errors.length > 0 ? 1 : 0);
 };
 main();
