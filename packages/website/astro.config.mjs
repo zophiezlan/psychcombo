@@ -29,5 +29,7 @@ export default defineConfig({
     inlineStylesheets: 'always'
   },
 
+  session: false,
+
   adapter: cloudflare({ imageService: 'compile' })
 });
