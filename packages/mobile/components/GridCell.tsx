@@ -1,7 +1,7 @@
 import { risk, risk_to_bg } from "shared";
 import { Link } from "expo-router";
 import React from "react";
-import { View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { type PsychEntry } from "@/lib/types";
 
 interface GridCellProps {
@@ -22,9 +22,11 @@ const GridCell = React.memo(function GridCell({ item, psychs, risks, isLoading }
             pathname: "/details/[slug]",
             params: { slug: y },
           }}
-          className="text-slate-800 w-24"
+          asChild
         >
-          {psychs[y]?.data?.title}
+          <Pressable className="w-24">
+            <Text className="text-slate-800">{psychs[y]?.data?.title}</Text>
+          </Pressable>
         </Link>
       </View>
     );
@@ -39,9 +41,13 @@ const GridCell = React.memo(function GridCell({ item, psychs, risks, isLoading }
           pathname: "/combos/[combo]",
           params: { combo: `${x}|${y}` },
         }}
-        className="text-slate-800 w-24"
+        asChild
       >
-        {psychs[x]?.data?.title} + {psychs[y]?.data?.title}
+        <Pressable className="w-24">
+          <Text className="text-slate-800">
+            {psychs[x]?.data?.title} + {psychs[y]?.data?.title}
+          </Text>
+        </Pressable>
       </Link>
     </View>
   );

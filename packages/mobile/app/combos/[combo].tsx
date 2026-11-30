@@ -10,10 +10,12 @@ import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Image,
+  Platform,
   SectionList,
   Text,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const App = () => {
   const navigation = useNavigation();
@@ -92,58 +94,63 @@ const App = () => {
     );
   }
   return (
-    <SectionList
-      contentInsetAdjustmentBehavior="automatic"
-      sections={[
-        {
-          title: "",
-          data: ["" as any],
-          renderItem: (_) => (
-            <View className="container flex flex-wrap flex-row items-center">
-              <View className="m-4">
-                <Text className="text-xl font-bold">{psych1.data.title}</Text>
-                <Image
-                  source={{
-                    uri: "i_" + (psych1_slug as string).replaceAll("-", "_"),
-                  }}
-                  className="h-36 w-48 rounded-lg p-2"
-                ></Image>
-                <Text className="text-8 w-48 italic">
-                  {psych1.data.image_caption}
-                </Text>
-              </View>
-              <View>
-                <Text className="text-xl font-bold">{psych2.data.title}</Text>
-                <Image
-                  source={{
-                    uri: "i_" + (psych2_slug as string).replaceAll("-", "_"),
-                  }}
-                  className="h-36 w-48 rounded-lg p-2"
-                ></Image>
+    <SafeAreaView
+      className="flex-1"
+      edges={Platform.OS === "android" ? ["top", "bottom"] : []}
+    >
+      <SectionList
+        contentInsetAdjustmentBehavior="automatic"
+        sections={[
+          {
+            title: "",
+            data: ["" as any],
+            renderItem: (_) => (
+              <View className="container flex flex-wrap flex-row items-center">
+                <View className="m-4">
+                  <Text className="text-xl font-bold">{psych1.data.title}</Text>
+                  <Image
+                    source={{
+                      uri: "i_" + (psych1_slug as string).replaceAll("-", "_"),
+                    }}
+                    className="h-36 w-48 rounded-lg p-2"
+                  ></Image>
+                  <Text className="text-8 w-48 italic">
+                    {psych1.data.image_caption}
+                  </Text>
+                </View>
+                <View>
+                  <Text className="text-xl font-bold">{psych2.data.title}</Text>
+                  <Image
+                    source={{
+                      uri: "i_" + (psych2_slug as string).replaceAll("-", "_"),
+                    }}
+                    className="h-36 w-48 rounded-lg p-2"
+                  ></Image>
 
-                <Text className="text-8 w-48 italic">
-                  {psych2.data.image_caption}
-                </Text>
+                  <Text className="text-8 w-48 italic">
+                    {psych2.data.image_caption}
+                  </Text>
+                </View>
+                <View className="m-4">
+                  <ConfidencePanel conf={conf} />
+                  <RiskPanel risk={rsk} />
+                </View>
               </View>
-              <View className="m-4">
-                <ConfidencePanel conf={conf} />
-                <RiskPanel risk={rsk} />
-              </View>
-            </View>
-          ),
-        },
-        {
-          title: "",
-          data: ["" as any],
-          renderItem: (_) => <MarkdownList str={str} />,
-        },
-        {
-          title: "",
-          data: ["" as any],
-          renderItem: (_) => <Disclaimer />,
-        },
-      ]}
-    />
+            ),
+          },
+          {
+            title: "",
+            data: ["" as any],
+            renderItem: (_) => <MarkdownList str={str} />,
+          },
+          {
+            title: "",
+            data: ["" as any],
+            renderItem: (_) => <Disclaimer />,
+          },
+        ]}
+      />
+    </SafeAreaView>
   );
 };
 

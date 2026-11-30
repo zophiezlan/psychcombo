@@ -5,9 +5,11 @@ import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
+  Platform,
   Text,
   View
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import * as ScreenOrientation from 'expo-screen-orientation';
 
 
@@ -87,7 +89,10 @@ const App = () => {
   }
 
   return (
-    <View className="flex flex-wrap justify-center flex-row">
+    <SafeAreaView
+      className="flex flex-wrap justify-center flex-row"
+      edges={Platform.OS === "android" ? ["top"] : []}
+    >
       <FlatList
         key={`flatlist-${numColumns}`}
         data={data}
@@ -98,7 +103,7 @@ const App = () => {
               params: { slug: item.slug },
             }}
           >
-            <View className={`p-2 w-36 h-12 m-1 rounded-lg p-1 border-solid border-2 border-slate-200`}>
+            <View className={`p-2 w-36 min-h-12 m-1 rounded-lg p-1 border-solid border-2 border-slate-200`}>
               <Text className="bg-opacity-1"> {item.data.title}</Text>
             </View>
           </Link>
@@ -106,7 +111,7 @@ const App = () => {
         numColumns={numColumns}
         keyExtractor={(item) => item.slug}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 
