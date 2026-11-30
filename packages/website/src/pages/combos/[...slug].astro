@@ -13,12 +13,15 @@ type ContentComponent = Awaited<ReturnType<typeof render>>["Content"];
 
 export async function getStaticPaths() {
   const psychs = await getCollection("psychoactives");
+  const combos = new Map(
+    (await getCollection("combos")).map((combo) => [combo.id, combo]),
+  );
   const out = [];
   for (const psych1 of psychs) {
     for (const psych2 of psychs) {
       if (psych1.id < psych2.id) {
         const slug = `${psych1.id}_${psych2.id}`;
-        const entry = await getEntry("combos", slug);
+        const entry = combos.get(slug);
         out.push({
           params: { slug: slug },
           props: { entry },
