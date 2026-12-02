@@ -41,7 +41,7 @@ for (let i = 0; i < ordering.length; i++) {
   pageTitle={pageTitle}
   metaDescription={"Psychoactive Combination Safety Matrix. This is a resource for harm reduction to learn about safety risks of combining drugs, substances, entheogens and other psychoactives"}
 >
-<span hidden="true"><p class="bg-red-200 bg-orange-200 bg-amber-200 bg-cyan-200 bg-violet-200 bg-blue-200 bg-slate-200"></p></span>
+<span hidden="true"><p class="bg-rose-400 bg-orange-400 bg-amber-200 bg-cyan-100 bg-violet-400 bg-blue-300 bg-slate-300 bg-stripes"></p></span>
   <div class="container px-6 mx-auto">
     <section class="mb-2 text-gray-800">
       <div class="grow-0 shrink-0 basis-auto">
@@ -118,6 +118,12 @@ for (let i = 0; i < ordering.length; i++) {
       class="text-m font-medium m-2 px-2.5 py-0.5 rounded"
     >
       Low Risk No Synergy</span
+    >
+    <span
+      class:list={risk_to_bg("unknown")}
+      class="text-m font-medium m-2 px-2.5 py-0.5 rounded"
+    >
+      Not yet rated</span
     >
   </span>
 

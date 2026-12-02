@@ -60,13 +60,13 @@ export function drug_css_prefix(str: any) {
 
 export function risk_to_bg(risk: string | number) {
   const map = {
-    SR: "bg-red-200",
-    GR: "bg-orange-200",
+    SR: "bg-rose-400",
+    GR: "bg-orange-400",
     MR: "bg-amber-200",
-    LRS: "bg-cyan-200",
-    LRD: "bg-violet-200",
-    LRNS: "bg-blue-200",
-    unknown: "bg-slate-200",
+    LRS: "bg-cyan-100",
+    LRD: "bg-violet-400",
+    LRNS: "bg-blue-300",
+    unknown: "bg-slate-300 bg-stripes",
   } as any;
   return map[risk];
 }

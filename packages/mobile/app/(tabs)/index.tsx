@@ -102,7 +102,7 @@ const App = () => {
 
   return (
     <SafeAreaView className="flex-1">
-      <Text className="bg-red-200 bg-orange-200 bg-amber-200 bg-cyan-200 bg-violet-200 bg-blue-200 bg-slate-200"></Text>
+      <Text className="bg-rose-400 bg-orange-400 bg-amber-200 bg-cyan-100 bg-violet-400 bg-blue-300 bg-slate-300"></Text>
 
       <View className="flex-1 m-2">
         <ModalPicker
