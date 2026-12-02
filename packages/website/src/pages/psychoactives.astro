@@ -15,12 +15,34 @@ for (let drug of data["drugs"]) {
   let item = idx[linkify(drug)];
   substances.push(item);
 }
+const count = (category) => substances.filter((s) => s.data.category === category).length;
+const filters = [
+  ["all", "All", substances.length],
+  ["compound", "Compounds", count("compound")],
+  ["natural", "Natural sources", count("natural")],
+];
 ---
 
 <BaseLayout
   pageTitle={pageTitle}
   metaDescription={"Psychoactives information. This is a resource for harm reduction to learn about safety risks of drugs, substances, entheogens and other psychoactives"}
 >
+  <div class="mx-auto mb-4 flex max-w-screen-xl">
+    <div role="group" aria-label="Show" class="inline-flex overflow-hidden rounded-lg border border-gray-400 dark:border-slate-600">
+      {
+        filters.map(([key, label, n]) => (
+          <button
+            type="button"
+            data-filter={key}
+            aria-pressed={key === "all" ? "true" : "false"}
+            class="border-r border-gray-400 bg-white px-4 py-2 text-sm font-medium text-gray-900 last:border-r-0 hover:bg-gray-100 aria-pressed:bg-gray-700 aria-pressed:text-white dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 dark:aria-pressed:bg-slate-200 dark:aria-pressed:text-slate-900"
+          >
+            {label} <span class="opacity-70">({n})</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
   <div class="mx-auto grid max-w-screen-xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
     {
       substances.map((substance) => (
@@ -29,8 +51,41 @@ for (let drug of data["drugs"]) {
           title={substance.data.title}
           image={substance.data.image_location}
           alt={substance.data.image_caption ?? substance.data.title}
+          category={substance.data.category}
         />
       ))
     }
   </div>
 </BaseLayout>
+
+<script>
+  const KEY = "psychoactives-filter";
+
+  function apply(filter: string) {
+    for (const card of document.querySelectorAll<HTMLElement>("[data-category]")) {
+      card.hidden = filter !== "all" && card.dataset.category !== filter;
+    }
+    for (const button of document.querySelectorAll<HTMLElement>("[data-filter]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+    }
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    if (!document.querySelector("[data-filter]")) return;
+    let saved = "all";
+    try {
+      saved = sessionStorage.getItem(KEY) ?? "all";
+    } catch {}
+    apply(saved);
+  });
+
+  document.addEventListener("click", (e) => {
+    const button = (e.target as HTMLElement).closest<HTMLElement>("[data-filter]");
+    if (!button) return;
+    const filter = button.dataset.filter!;
+    try {
+      sessionStorage.setItem(KEY, filter);
+    } catch {}
+    apply(filter);
+  });
+</script>
