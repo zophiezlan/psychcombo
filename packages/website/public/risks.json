@@ -17383,6 +17383,10 @@
     [
       "Datura species",
       "Tropanes"
+    ],
+    [
+      "Alcohol",
+      "Benzodiazepines"
     ]
   ],
   "LRS": [
@@ -23819,10 +23823,6 @@
     [
       "Alcohol",
       "NBOMes"
-    ],
-    [
-      "Alcohol",
-      "Benzodiazepines"
     ],
     [
       "Alcohol",
@@ -36742,6 +36742,10 @@
     [
       "Ibogaine",
       "Scopolamine"
+    ],
+    [
+      "Alcohol",
+      "Benzodiazepines"
     ]
   ]
 }
