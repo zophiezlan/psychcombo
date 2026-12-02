@@ -24,7 +24,7 @@ When a PR is opened or updated that affects the website or shared packages, the 
 - Homepage (`/`)
 - Psychoactives list (`/psychoactives`)
 - Psychoactive detail page (`/psychoactives/alcohol`)
-- Combo detail page (`/combos/alcohol-benzodiazepines`)
+- Combo detail page (`/combos/alcohol_benzodiazepines/`)
 - Privacy policy (`/privacy-policy`)
 
 #### Mobile (390x844)
