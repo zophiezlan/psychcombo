@@ -4,10 +4,10 @@ const { title, data } = Astro.props;
 
 <span class={!title && "hidden"}>
   <div
-    class="block rounded-lg my-6 bg-slate-100 p-6 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] max-w-2xl mx-auto"
+    class="block rounded-lg my-6 bg-slate-100 dark:bg-slate-800 p-6 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] max-w-2xl mx-auto"
   >
     <h2>{title}</h2>
-    <canvas data-duration-chart={JSON.stringify(data)}></canvas>
+    <canvas class="text-gray-700 dark:text-slate-300" data-duration-chart={JSON.stringify(data)}></canvas>
   </div>
 </span>
 <script>
@@ -19,6 +19,16 @@ const { title, data } = Astro.props;
     for (const canvas of document.querySelectorAll<HTMLCanvasElement>("canvas[data-duration-chart]")) {
       if (!Chart.getChart(canvas)) {
         drawChart(canvas, JSON.parse(canvas.dataset.durationChart!));
+      }
+    }
+  });
+
+  document.addEventListener("theme-change", () => {
+    for (const canvas of document.querySelectorAll<HTMLCanvasElement>("canvas[data-duration-chart]")) {
+      const chart = Chart.getChart(canvas);
+      if (chart) {
+        chart.options.scales!.x!.ticks!.color = getComputedStyle(canvas).color;
+        chart.update();
       }
     }
   });
@@ -93,6 +103,7 @@ const { title, data } = Astro.props;
               display: false,
             },
             ticks: {
+              color: getComputedStyle(ctx).color,
               callback: function (val: number) {
                 return x_label(val);
               },

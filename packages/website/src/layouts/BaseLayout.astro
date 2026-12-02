@@ -21,9 +21,46 @@ let logo_data = await getImage({ src: logo, width: 32, format: "png" });
     {metaDescription && <meta name="description" content={metaDescription} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <ClientRouter fallback="none" />
-  </head><body>
+    <script is:inline>
+      (() => {
+        const media = matchMedia("(prefers-color-scheme: dark)");
+        const stored = () => {
+          try {
+            return localStorage.getItem("theme");
+          } catch {
+            return null;
+          }
+        };
+        const apply = () => {
+          const theme = stored();
+          const dark = theme ? theme === "dark" : media.matches;
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        };
+        apply();
+        if (window.__theme) return;
+        window.__theme = true;
+        const changed = () => {
+          apply();
+          document.dispatchEvent(new Event("theme-change"));
+        };
+        document.addEventListener("astro:after-swap", apply);
+        media.addEventListener("change", () => {
+          if (!stored()) changed();
+        });
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest?.("[data-theme-toggle]")) return;
+          const dark = !document.documentElement.classList.contains("dark");
+          try {
+            localStorage.setItem("theme", dark ? "dark" : "light");
+          } catch {}
+          changed();
+        });
+      })();
+    </script>
+  </head><body class="bg-white text-gray-900 dark:bg-slate-950 dark:text-slate-100">
     <Navbar />
-    <div class="m-8">
+    <div class="mx-4 my-6 sm:m-8">
       <slot />
     </div>
     <Footer />

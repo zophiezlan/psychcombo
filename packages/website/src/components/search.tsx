@@ -177,12 +177,12 @@ export default class Search extends Component<SearchProps, SearchState> {
             />
           </div>
         </form>
-        <ul class="absolute z-40 block w-full rounded-lg bg-gray-100 text-gray-100 mt-2 shadow-lg empty:hidden">
+        <ul class="absolute z-40 block w-full rounded-lg bg-gray-100 mt-2 shadow-lg empty:hidden dark:bg-slate-800">
           {psychs.map((item) => (
             <Fragment key={item.url}>
               <li class="p-1">
                 <a
-                  class="font-medium text-black underline hover:no-underline"
+                  class="font-medium text-black underline hover:no-underline dark:text-slate-100"
                   href={item.url}
                 >
                   {item.displayname}

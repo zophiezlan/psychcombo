@@ -3,6 +3,7 @@ import logo from "@src/assets/logo.png";
 import Search from "@src/components/search.tsx";
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
+import { MOON_ICON, SUN_ICON } from "@src/risk_info";
 const substances = await getCollection("psychoactives");
 let preact_data = [];
 for (let sub of substances) {
@@ -22,7 +23,7 @@ const links = [
 ---
 
 <nav class="bg-gray-900 print:hidden">
-  <div class="max-w-screen-xl mx-auto flex flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3">
+  <div class="max-w-screen-xl mx-auto flex flex-wrap items-center gap-x-3 gap-y-3 px-4 py-3 sm:gap-x-6">
     <a href="/" class="shrink-0" aria-label="Home">
       <Image
         class="block h-12 w-12 rounded-lg shadow-lg"
@@ -31,7 +32,7 @@ const links = [
         alt={"psych combos logo"}
       />
     </a>
-    <ul class="flex items-center gap-1 sm:gap-2 font-medium">
+    <ul class="flex items-center gap-0.5 sm:gap-2 font-medium">
       {
         links.map((link) => (
           <li>
@@ -51,6 +52,15 @@ const links = [
         ))
       }
     </ul>
+    <button
+      type="button"
+      data-theme-toggle
+      aria-label="Switch between light and dark theme"
+      class="ml-auto sm:ml-0 sm:order-last h-10 w-10 shrink-0 rounded-md p-2 text-gray-300 hover:bg-gray-800 hover:text-white"
+    >
+      <span class="block h-full w-full dark:hidden" set:html={MOON_ICON} />
+      <span class="hidden h-full w-full dark:block" set:html={SUN_ICON} />
+    </button>
     <div class="relative w-full sm:w-80 sm:ml-auto">
       <Search data={preact_data} client:visible />
     </div>
