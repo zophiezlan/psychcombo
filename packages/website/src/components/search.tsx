@@ -12,11 +12,11 @@ interface Entry {
 }
 
 function displayname(entry: Entry, q: string): string | undefined {
-  if (entry.title.toLowerCase().search(q) != -1) {
+  if (entry.title.toLowerCase().includes(q)) {
     return entry.title;
   } else {
     for (let word of (entry["terms"] as string).split(",")) {
-      if (word.toLowerCase().search(q) != -1) {
+      if (word.toLowerCase().includes(q)) {
         return entry.title + ` (${word})`;
       }
     }
@@ -46,7 +46,7 @@ function search(data: Entry[], query: string, limit: number): SearchDatum[] {
         .concat(datum.aka || [])
         .join(",");
       let q = q1;
-      if ((datum as any).terms.toLowerCase().search(q) != -1) {
+      if ((datum as any).terms.toLowerCase().includes(q)) {
         (datum as any)["url"] = "/psychoactives/" + datum.slug + "/";
         (datum as any)["displayname"] = displayname(datum, q);
         out.push(datum as SearchDatum);
@@ -65,7 +65,7 @@ function search(data: Entry[], query: string, limit: number): SearchDatum[] {
         return out;
       }
       let singles: SearchDatum[] = JSON.parse(JSON.stringify(out));
-      if ((datum as any).terms.toLowerCase().search(q) != -1) {
+      if ((datum as any).terms.toLowerCase().includes(q)) {
         for (let existing of singles) {
           if (existing.slug != datum.slug) {
             let combined: SearchDatum = JSON.parse(JSON.stringify(existing));

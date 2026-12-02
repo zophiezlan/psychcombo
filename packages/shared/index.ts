@@ -67,11 +67,11 @@ export function displayname(
   entry: { [x: string]: string; title: string },
   query: any
 ) {
-  if (entry.title.toLowerCase().search(query) !== -1) {
+  if (entry.title.toLowerCase().includes(query)) {
     return entry.title;
   } else {
     for (let word of entry["terms"].split(",")) {
-      if (word.toLowerCase().search(query) !== -1) {
+      if (word.toLowerCase().includes(query)) {
         return entry.title + ` (${word})`;
       }
     }
