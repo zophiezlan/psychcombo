@@ -1,15 +1,17 @@
 ---
-const { title, data } = Astro.props;
+const { label, data } = Astro.props;
 ---
 
-<span class={!title && "hidden"}>
-  <div
-    class="block rounded-lg my-6 bg-slate-100 dark:bg-slate-800 p-6 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] max-w-2xl mx-auto"
-  >
-    <h2>{title}</h2>
-    <canvas class="text-gray-700 dark:text-slate-300" data-duration-chart={JSON.stringify(data)}></canvas>
-  </div>
-</span>
+<div
+  class="block rounded-lg my-6 bg-slate-100 dark:bg-slate-800 p-6 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] max-w-2xl mx-auto"
+>
+  <canvas
+    class="text-gray-700 dark:text-slate-300"
+    role="img"
+    aria-label={`${label} chart`}
+    data-duration-chart={JSON.stringify(data)}
+  ></canvas>
+</div>
 <script>
   import Chart from "chart.js/auto";
   import { DateTime, Duration } from "luxon";

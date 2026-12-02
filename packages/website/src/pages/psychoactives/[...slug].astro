@@ -71,8 +71,8 @@ if (entry.data.title.toLowerCase().endsWith('species')) {
         <tr><td>Heavy</td><td>{entry.data.dosage_table.heavy}</td></tr></tbody>
     </table>
     <span class="print:break-after-page"></span>
-    <Chart title={entry.data.duration_chart_title} data={entry.data.duration_chart} />
-    <h2 >{entry.data.duration_chart_title}</h2>
+    <h2>{entry.data.duration_chart_title}</h2>
+    <Chart label={entry.data.duration_chart_title} data={entry.data.duration_chart} />
     <table><thead><tr>
      <th></th>
      <th>Duration</th></tr></thead>
