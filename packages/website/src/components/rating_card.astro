@@ -1,0 +1,57 @@
+---
+import Icon from "heroicons-astro/Heroicon.astro";
+import { risk_to_bg } from "shared";
+
+const { risk, conf } = Astro.props;
+
+const risks = {
+  SR: { label: "Significant Risk", icon: "exclamation", style: "solid", text: "Danger! This is our most dangerous combination rating." },
+  GR: { label: "Greater Risk", icon: "exclamation", style: "outline", text: "Careful... This combination has a fair chance of harm." },
+  MR: { label: "Minor Risk", icon: "exclamation-circle", style: "outline", text: "Watch out, this combination might have some unwanted effects." },
+  LRS: { label: "Low Risk Synergy", icon: "plus-circle", style: "outline", text: "This combination will enhance the effects of each psychoactive, or sometimes give new effects." },
+  LRD: { label: "Low Risk Decrease", icon: "minus-circle", style: "outline", text: "This combination will decrease the effects of one or both of these psychoactives." },
+  LRNS: { label: "Low Risk No Synergy", icon: "check-circle", style: "outline", text: "This combination won't do much more than the individual effects of the psychoactives involved." },
+  unknown: { label: "Not yet rated", icon: "question-mark-circle", style: "outline", text: "We haven't rated the risk of this combination yet." },
+};
+
+const confidences = {
+  "Low confidence": { level: 1, label: "Low confidence", text: "This risk rating could be wrong, we don't know much about this combination." },
+  "Medium confidence": { level: 2, label: "Medium confidence", text: "We're pretty sure this risk rating is right, but we aren't certain." },
+  "High confidence": { level: 3, label: "High confidence", text: "There is good evidence to support the risk rating of this combination." },
+};
+
+const r = risks[risk] ?? risks.unknown;
+const c = risk in risks && risk !== "unknown" ? confidences[conf] : undefined;
+---
+
+<section class="not-prose my-6 overflow-hidden rounded-xl border border-slate-300 shadow-sm" aria-label="Risk rating">
+  <div class:list={["flex items-start gap-4 px-5 py-4 text-black", risk_to_bg(risk in risks ? risk : "unknown")]}>
+    <Icon iconCode={r.icon} iconStyle={r.style} customClasses="h-10 w-10 shrink-0 mt-1" />
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest">Risk rating</p>
+      <p class="text-2xl font-bold leading-tight sm:text-2xl">{r.label}</p>
+      <p class="mt-1 text-base">{r.text}</p>
+    </div>
+  </div>
+  {
+    c && (
+      <div class="flex items-start gap-4 border-t border-slate-300 bg-white px-5 py-3">
+        <div class="mt-1 flex h-8 w-10 shrink-0 items-end justify-center gap-1" aria-hidden="true">
+          {[1, 2, 3].map((step) => (
+            <span
+              class:list={["w-2 rounded-sm", step <= c.level ? "bg-slate-800" : "bg-slate-300"]}
+              style={`height: ${step * 33}%`}
+            />
+          ))}
+        </div>
+        <div>
+          <p class="flex items-center gap-1.5 font-semibold text-gray-900">
+            {c.label}
+            {c.level === 1 && <Icon iconCode="exclamation-circle" iconStyle="outline" customClasses="h-5 w-5" />}
+          </p>
+          <p class="text-sm text-gray-700">{c.text}</p>
+        </div>
+      </div>
+    )
+  }
+</section>

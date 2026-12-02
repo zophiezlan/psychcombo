@@ -1,10 +1,9 @@
 ---
 import data from "@public/risks.json";
-import ConfidencePanel from "@src/components/confidence_panel.astro";
 import Disclaimer from "@src/components/disclaimer.astro";
 import Fallback from "@src/components/fallback_combo.astro";
 import EditPage from "@src/components/edit_page.astro";
-import RiskPanel from "@src/components/risk_panel.astro";
+import RatingCard from "@src/components/rating_card.astro";
 import BaseLayout from "@src/layouts/BaseLayout.astro";
 import { confidence, risk } from "shared";
 import { getCollection, getEntry, render } from "astro:content";
@@ -53,6 +52,10 @@ const title = `${psych1_info.data.title} + ${psych2_info.data.title}`;
 >
   <article class="prose lg:prose-xl mx-auto">
     <h2>{title}</h2>
+    <RatingCard
+      risk={risk([psych1, psych2], data)}
+      conf={confidence([psych1, psych2], data)}
+    />
     <span class="grid w-full gap-2 sm:grid-cols-2">
       <a
         href={`${import.meta.env.BASE_URL}psychoactives/` +
@@ -83,8 +86,6 @@ const title = `${psych1_info.data.title} + ${psych2_info.data.title}`;
         </figure>
       </a>
     </span>
-    <ConfidencePanel conf={confidence([psych1, psych2], data)} />
-    <RiskPanel risk={risk([psych1, psych2], data)} />
     <Content />
     <EditPage slug={slug} type={"combos"} action={editAction} />
   </article>
