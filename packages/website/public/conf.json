@@ -4,7 +4,7 @@
     "Antibiotics",
     "Proton pump inhibitors",
     "Ibuprofen",
-    "Paracetemol",
+    "Paracetamol",
     "Beta blockers",
     "ACE inhibitors / ARBs",
     "Statins",
@@ -36,7 +36,7 @@
     "DOI",
     "25I-NBOMe",
     "NBOMes",
-    "Benzodiazipines",
+    "Benzodiazepines",
     "Alprazolam",
     "Diazepam",
     "GBL",
@@ -47,7 +47,7 @@
     "Anadenanthera species",
     "5-MeO-xxT",
     "5-MeO-DMT",
-    "Incillius alvarius",
+    "Incilius alvarius",
     "Phalaris species",
     "Phyllomedusa bicolor",
     "Tramadol",
@@ -122,7 +122,7 @@
     "Antibiotics",
     "Proton pump inhibitors",
     "Ibuprofen",
-    "Paracetemol",
+    "Paracetamol",
     "Beta blockers",
     "ACE Inhibitors / ARBs",
     "Statins",
@@ -154,7 +154,7 @@
     "DOI",
     "25I-NBOMe",
     "NBOMes",
-    "Benzodiazipines",
+    "Benzodiazepines",
     "Alprazolam",
     "Diazepam",
     "GBL",
@@ -165,7 +165,7 @@
     "Anadenanthera species",
     "5-MeO-xxT",
     "5-MeO-DMT",
-    "Incillius alvarius",
+    "Incilius alvarius",
     "Phalaris species",
     "Phyllomedusa bicolor",
     "Tramadol",
@@ -237,7 +237,7 @@
     ],
     [
       "Insulin",
-      "Paracetemol"
+      "Paracetamol"
     ],
     [
       "Insulin",
@@ -301,7 +301,7 @@
     ],
     [
       "Metformin",
-      "Paracetemol"
+      "Paracetamol"
     ],
     [
       "Metformin",
@@ -345,7 +345,7 @@
     ],
     [
       "Antibiotics",
-      "Paracetemol"
+      "Paracetamol"
     ],
     [
       "Antibiotics",
@@ -532,15 +532,15 @@
       "Mucuna pruriens"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Statins"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Salvinorin A"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Psilocin"
     ],
     [
@@ -868,7 +868,7 @@
       "Scopolamine"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "MXE"
     ],
     [
@@ -1531,7 +1531,7 @@
     ],
     [
       "Antibiotics",
-      "Benzodiazipines"
+      "Benzodiazepines"
     ],
     [
       "Antibiotics",
@@ -1702,43 +1702,43 @@
       "Kavalactones"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Salvia divinorum"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Psilocybin"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Trichocereus species"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Phalaris species"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Phyllomedusa bicolor"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Tramadol"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Sceletium species"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Piper betle"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Sassafras species"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "SSRIs"
     ],
     [
@@ -1867,7 +1867,7 @@
     ],
     [
       "ACE Inhibitors / ARBs",
-      "Benzodiazipines"
+      "Benzodiazepines"
     ],
     [
       "ACE Inhibitors / ARBs",
@@ -2219,7 +2219,7 @@
     ],
     [
       "Acacia species",
-      "Benzodiazipines"
+      "Benzodiazepines"
     ],
     [
       "Acacia species",
@@ -2255,7 +2255,7 @@
     ],
     [
       "Acacia species",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "Acacia species",
@@ -2655,7 +2655,7 @@
     ],
     [
       "Argyreia nervosa",
-      "Benzodiazipines"
+      "Benzodiazepines"
     ],
     [
       "Argyreia nervosa",
@@ -2783,7 +2783,7 @@
     ],
     [
       "Diplopterys cabrerana",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "Diplopterys cabrerana",
@@ -3055,7 +3055,7 @@
     ],
     [
       "Gymnopilus species",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "Gymnopilus species",
@@ -3327,7 +3327,7 @@
     ],
     [
       "2C-T-x",
-      "Benzodiazipines"
+      "Benzodiazepines"
     ],
     [
       "2C-T-x",
@@ -3371,7 +3371,7 @@
     ],
     [
       "2C-T-x",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "2C-T-x",
@@ -3671,7 +3671,7 @@
     ],
     [
       "2C-x",
-      "Benzodiazipines"
+      "Benzodiazepines"
     ],
     [
       "2C-x",
@@ -3715,7 +3715,7 @@
     ],
     [
       "2C-x",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "2C-x",
@@ -4191,7 +4191,7 @@
     ],
     [
       "DOx",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "DOx",
@@ -4407,7 +4407,7 @@
     ],
     [
       "DOI",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "DOI",
@@ -4607,7 +4607,7 @@
     ],
     [
       "25I-NBOMe",
-      "Benzodiazipines"
+      "Benzodiazepines"
     ],
     [
       "25I-NBOMe",
@@ -4794,71 +4794,71 @@
       "Scopolamine"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Bufotenine"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Phalaris species"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Phyllomedusa bicolor"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Tramadol"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Mitragyna speciosa"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Ilex paraguariensis"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Sceletium species"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Eugenol"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Piper betle"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Sassafras species"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Myristicin"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Myristica species"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "SSRIs"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Kavalactones"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Catha edulis"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Ibogaine"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Hyoscyamine"
     ],
     [
@@ -5183,7 +5183,7 @@
     ],
     [
       "Amanita muscaria",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "Amanita muscaria",
@@ -5439,7 +5439,7 @@
     ],
     [
       "Bufotenine",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "Bufotenine",
@@ -5675,7 +5675,7 @@
     ],
     [
       "Anadenanthera species",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "Anadenanthera species",
@@ -5927,7 +5927,7 @@
     ],
     [
       "5-MeO-xxT",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "5-MeO-xxT",
@@ -6238,139 +6238,139 @@
       "Ibogaine"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Phyllomedusa bicolor"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Tramadol"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Mitragynine"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Mitragyna speciosa"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Opioids"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Papaver species"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Nitrous oxide"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "MXE"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Ketamine"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Nicotine"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Nicotiana species"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Mesembrine"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Sceletium species"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Piper betle"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "MDMA"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "MDA"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Safrole"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Sassafras species"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Myristicin"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Myristica species"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "SSRIs"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "MAOIs"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Peganum harmala"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Passiflora species"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Kavalactones"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Piper methysticum"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Methcathinone"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Mephedrone"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Methamphetamine"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Levodopa"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Mucuna pruriens"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Tabernanthe iboga"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Tropanes"
     ],
     [
-      "Incillius alvarius",
+      "Incilius alvarius",
       "Scopolamine"
     ],
     [
@@ -7981,7 +7981,7 @@
     ],
     [
       "Antibiotics",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "Antibiotics",
@@ -8149,7 +8149,7 @@
     ],
     [
       "Ibuprofen",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "Ibuprofen",
@@ -8208,47 +8208,47 @@
       "Scopolamine"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Psilocybe species"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Psychotria species"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Turbina corymbosa"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Virola species"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Safrole"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Peganum harmala"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Passiflora species"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Piper methysticum"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Tabernanthe iboga"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Tropanes"
     ],
     [
-      "Paracetemol",
+      "Paracetamol",
       "Scopolamine"
     ],
     [
@@ -8305,7 +8305,7 @@
     ],
     [
       "Beta blockers",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "Beta blockers",
@@ -8469,7 +8469,7 @@
     ],
     [
       "ACE Inhibitors / ARBs",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "ACE Inhibitors / ARBs",
@@ -8677,7 +8677,7 @@
     ],
     [
       "DMT",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "DMT",
@@ -8993,7 +8993,7 @@
     ],
     [
       "Ergine",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "Ergine",
@@ -9173,7 +9173,7 @@
     ],
     [
       "Argyreia nervosa",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "Argyreia nervosa",
@@ -9929,7 +9929,7 @@
     ],
     [
       "25I-NBOMe",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "25I-NBOMe",
@@ -10052,187 +10052,187 @@
       "Datura species"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Diazepam"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "GBL"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "GHB"
     ],
     [
-      "Benzodiazipines",
-      "Incillius alvarius"
+      "Benzodiazepines",
+      "Incilius alvarius"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Mitragynine"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Opioids"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Codeine"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Heroin"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Papaver species"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Nitrous oxide"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "DXM"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Ketamine"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Cannabis species"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Caffeine"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Camellia sinensis"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Coffea species"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Cola species"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Duboisia hopwoodii"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Nicotine"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Nicotiana species"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Mesembrine"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "MDMA"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "MDA"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Safrole"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "MAOIs"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Harmalas"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Harmaline"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Harmine"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Peganum harmala"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Passiflora species"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Piper methysticum"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Methcathinone"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Mephedrone"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Cathinones"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Methamphetamine"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Ephedrine"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Ephedra species"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Cocaine"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Erythroxylum species"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Levodopa"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Mucuna pruriens"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Tabernanthe iboga"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Tropanes"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Scopolamine"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Brugmansia species"
     ],
     [
-      "Benzodiazipines",
+      "Benzodiazepines",
       "Datura species"
     ],
     [
@@ -10249,7 +10249,7 @@
     ],
     [
       "Alprazolam",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "Alprazolam",
@@ -10401,7 +10401,7 @@
     ],
     [
       "Diazepam",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "Diazepam",
@@ -10513,7 +10513,7 @@
     ],
     [
       "GBL",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "GBL",
@@ -10625,7 +10625,7 @@
     ],
     [
       "GHB",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "GHB",
@@ -10737,7 +10737,7 @@
     ],
     [
       "Alcohol",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ],
     [
       "Alcohol",
@@ -12903,10 +12903,10 @@
   "Ibuprofen": [
     [
       "",
-      "Paracetemol"
+      "Paracetamol"
     ]
   ],
-  "Paracetemol": [
+  "Paracetamol": [
     [
       "",
       "Beta blockers"
@@ -13095,10 +13095,10 @@
   "NBOMes": [
     [
       "",
-      "Benzodiazipines"
+      "Benzodiazepines"
     ]
   ],
-  "Benzodiazipines": [
+  "Benzodiazepines": [
     [
       "",
       "Alprazolam"
@@ -13161,10 +13161,10 @@
   "5-MeO-DMT": [
     [
       "",
-      "Incillius alvarius"
+      "Incilius alvarius"
     ]
   ],
-  "Incillius alvarius": [
+  "Incilius alvarius": [
     [
       "",
       "Phalaris species"

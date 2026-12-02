@@ -120,7 +120,7 @@ strong: 600–800 mg
 heavy: 800+ mg
 ---
 
-Paracetemol
+Paracetamol
 ---
 Title: Paracetamol
 aka:
