@@ -18,7 +18,6 @@ pnpm-debug.log*
 
 # Generated files
 *.generated.*
-public/conf.json
 public/hash.json
 public/hidden.json
 public/risks-only.json
