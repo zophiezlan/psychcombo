@@ -7,34 +7,45 @@ export function combo(list: Iterable<unknown> | null | undefined) {
   return subs.join(" + ");
 }
 
-export function risk(list: any, data: { [x: string]: any }) {
-  let canon = combo(list);
-  for (let risk of data["risk_levels"]) {
-    for (let candidate of data[risk]) {
-      if (linkify(combo(candidate)) === linkify(canon)) {
-        return risk;
-      }
-    }
-  }
-  if (!("" + canon).includes("+")) {
+export function pair_key(list: Iterable<unknown>) {
+  let slugs = [...new Set([...list].map((s) => linkify(String(s))))];
+  return slugs.filter((s) => s !== "").sort().join("_");
+}
+
+const level_indexes = new WeakMap<object, Map<string, Map<string, string>>>();
+
+function level_of(list: any, data: { [x: string]: any }, levels_key: string) {
+  let key = pair_key(list);
+  if (!key.includes("_")) {
     return "na";
   }
-  return "unknown";
+  let by_levels = level_indexes.get(data);
+  if (!by_levels) {
+    by_levels = new Map();
+    level_indexes.set(data, by_levels);
+  }
+  let index = by_levels.get(levels_key);
+  if (!index) {
+    index = new Map();
+    for (let level of data[levels_key]) {
+      for (let candidate of data[level]) {
+        let candidate_key = pair_key(candidate);
+        if (candidate_key.includes("_") && !index.has(candidate_key)) {
+          index.set(candidate_key, level);
+        }
+      }
+    }
+    by_levels.set(levels_key, index);
+  }
+  return index.get(key) ?? "unknown";
+}
+
+export function risk(list: any, data: { [x: string]: any }) {
+  return level_of(list, data, "risk_levels");
 }
 
 export function confidence(list: any, data: { [x: string]: any }) {
-  let canon = combo(list);
-  for (let conf of data["conf_levels"]) {
-    for (let candidate of data[conf]) {
-      if (linkify(combo(candidate)) === linkify(canon)) {
-        return conf;
-      }
-    }
-  }
-  if (!("" + canon).includes("+")) {
-    return "na";
-  }
-  return "unknown";
+  return level_of(list, data, "conf_levels");
 }
 function strip_weird_chars(str: string) {
   return str.replaceAll("/", "-").replaceAll(" ", "-");
