@@ -171,13 +171,13 @@ export default class Search extends Component<SearchProps, SearchState> {
               onInput={this.onInput}
               type="search"
               id="search"
-              class="block w-full p-4 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-700 focus:ring-blue-500 focus:border-blue-500  border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500"
+              class="block w-full py-3 pr-4 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-700 focus:ring-blue-500 focus:border-blue-500  border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500"
               placeholder="Search"
               required
             />
           </div>
         </form>
-        <ul class="absolute z-10 block rounded-lg bg-gray-100 text-gray-100 mt-6">
+        <ul class="absolute z-40 block w-full rounded-lg bg-gray-100 text-gray-100 mt-2 shadow-lg empty:hidden">
           {psychs.map((item) => (
             <Fragment key={item.url}>
               <li class="p-1">
