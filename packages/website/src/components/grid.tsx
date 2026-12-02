@@ -453,13 +453,20 @@ export default class Grid extends Component<GridProps, GridState> {
                     <div class="w-full font-semibold leading-snug break-words hyphens-auto searchable-title text-sm sm:text-base lg:text-lg">
                       {item.displayname}
                     </div>
-                    <img
-                      alt={item.img_capt}
-                      class="mt-auto aspect-[4/3] w-full rounded-md bg-white object-contain p-1"
-                      decoding="async"
-                      loading="lazy"
-                      {...item.img}
-                    />
+                    {item.structure ? (
+                      <div
+                        class="mt-auto aspect-[4/3] w-full p-1"
+                        dangerouslySetInnerHTML={{ __html: item.structure }}
+                      />
+                    ) : (
+                      <img
+                        alt={item.img_capt}
+                        class="mt-auto aspect-[4/3] w-full rounded-md bg-white object-contain p-1"
+                        decoding="async"
+                        loading="lazy"
+                        {...item.img}
+                      />
+                    )}
                   </div>
                 </label>
               </li>

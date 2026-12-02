@@ -3,6 +3,7 @@ import data from "@public/risks.json";
 import BaseLayout from "@src/layouts/BaseLayout.astro";
 import { linkify } from "shared";
 import SubstanceCard from "@src/components/substance_card.astro";
+import { card_structure } from "@src/structures";
 import { getCollection } from "astro:content";
 const pageTitle = "Psychs";
 const unsorted_substances = await getCollection("psychoactives");
@@ -52,6 +53,7 @@ const filters = [
           image={substance.data.image_location}
           alt={substance.data.image_caption ?? substance.data.title}
           category={substance.data.category}
+          structure={card_structure(substance)}
         />
       ))
     }

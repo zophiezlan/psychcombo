@@ -4,7 +4,7 @@ import { getCollection } from "astro:content";
 const pageTitle = "Combos";
 const psychs = await getCollection("psychoactives");
 const psychsWithCaption = psychs.filter(
-  (item) => item.data && item.data.image_caption
+  (item) => item.data && item.data.image_caption && !item.data.structure?.replaces_image
 );
 ---
 

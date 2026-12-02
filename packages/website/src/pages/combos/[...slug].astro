@@ -5,6 +5,7 @@ import Fallback from "@src/components/fallback_combo.astro";
 import EditPage from "@src/components/edit_page.astro";
 import RatingCard from "@src/components/rating_card.astro";
 import BaseLayout from "@src/layouts/BaseLayout.astro";
+import { card_structure } from "@src/structures";
 import { confidence, risk } from "shared";
 import { getCollection, getEntry, render } from "astro:content";
 
@@ -57,34 +58,32 @@ const title = `${psych1_info.data.title} + ${psych2_info.data.title}`;
       conf={confidence([psych1, psych2], data)}
     />
     <span class="grid w-full gap-2 sm:grid-cols-2">
-      <a
-        href={`${import.meta.env.BASE_URL}psychoactives/` +
-          psych1_info.id +
-          "/"}
-        class="bg-white border border-gray-200 rounded-lg shadow hover:border-gray-400 p-2 dark:border-slate-600 dark:hover:border-slate-400"
-      >
-        <figure class="mb-1 max-w-2-xl relative">
-          <img
-            class="mb-4 h-auto max-w-full rounded-lg align-middle leading-none shadow-lg"
-            alt={psych1_info.data.image_caption}
-            {...psych1_info.data.image_location}
-          />
-        </figure>
-      </a>
-      <a
-        href={`${import.meta.env.BASE_URL}psychoactives/` +
-          psych2_info.id +
-          "/"}
-        class="bg-white border border-gray-200 rounded-lg shadow hover:border-gray-400 p-2 dark:border-slate-600 dark:hover:border-slate-400"
-      >
-        <figure class="mb-1 max-w-2-xl relative">
-          <img
-            class="mb-4 h-auto max-w-full rounded-lg align-middle leading-none shadow-lg"
-            alt={psych2_info.data.image_caption}
-            {...psych2_info.data.image_location}
-          />
-        </figure>
-      </a>
+      {
+        [psych1_info, psych2_info].map((info) => {
+          const svg = card_structure(info);
+          return (
+            <a
+              href={`${import.meta.env.BASE_URL}psychoactives/${info.id}/`}
+              class:list={[
+                "border border-gray-200 rounded-lg shadow hover:border-gray-400 p-2 dark:border-slate-600 dark:hover:border-slate-400",
+                svg ? "bg-white dark:bg-slate-800" : "bg-white",
+              ]}
+            >
+              {svg ? (
+                <figure class="not-prose mb-1 text-gray-900 dark:text-slate-100" set:html={svg} />
+              ) : (
+                <figure class="mb-1 max-w-2-xl relative">
+                  <img
+                    class="mb-4 h-auto max-w-full rounded-lg align-middle leading-none shadow-lg"
+                    alt={info.data.image_caption}
+                    {...info.data.image_location}
+                  />
+                </figure>
+              )}
+            </a>
+          );
+        })
+      }
     </span>
     <Content />
     <EditPage slug={slug} type={"combos"} action={editAction} />

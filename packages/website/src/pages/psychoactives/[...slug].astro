@@ -12,6 +12,7 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 import data from '@public/risks.json';
 let value = entry.id
+const structure = entry.data.structure;
 const substances = await getCollection('psychoactives');
 import BaseLayout from '@src/layouts/BaseLayout.astro';
 import EditPage from '@src/components/edit_page.astro';
@@ -21,6 +22,8 @@ import { combo, risk, linkify, risk_to_bg } from 'shared';
 import Chart from '@src/components/chart.astro';
 import RiskKey from '@src/components/risk_key.astro';
 import SubstanceCard from '@src/components/substance_card.astro';
+import { card_structure } from '@src/structures';
+import StructureFigure from '@src/components/structure_figure.astro';
 import "@src/styles/global.css";
 
 let family_copy = `${entry.data.title} is not just one drug; ${entry.data.title} is a group of drugs. Drugs in this group include ${(entry.data.family_members||[]).join(', ')}. Drugs within the same group can have very different dosages and very different effects.`
@@ -32,14 +35,20 @@ if (entry.data.title.toLowerCase().endsWith('species')) {
 
   <article class="prose lg:prose-xl mx-auto dark:prose-invert">
     <h2> {entry.data.title} </h2>
-    <figure class="mb-1 max-w-2-xl relative rounded-lg bg-white">
-    <img
-      class="mb-4 h-auto max-w-full rounded-lg align-middle leading-none shadow-lg"
-      alt={entry.data.image_caption}
-      {...entry.data.image_location}
-    />
-
-    </figure>
+    {structure?.replaces_image ? (
+      <StructureFigure entry={entry} />
+    ) : (
+      <div class:list={["not-prose grid gap-4", structure && "sm:grid-cols-2 sm:items-center"]}>
+        <figure class="m-0 rounded-lg bg-white">
+          <img
+            class="h-auto max-w-full rounded-lg align-middle leading-none shadow-lg"
+            alt={entry.data.image_caption}
+            {...entry.data.image_location}
+          />
+        </figure>
+        <StructureFigure entry={entry} />
+      </div>
+    )}
     {entry.data.warnings &&
       <p class:list={risk_to_bg('SR')} class = "rounded px-3 py-2 text-black">WARNING: {entry.data.warnings}</p>
     }
@@ -100,6 +109,7 @@ if (entry.data.title.toLowerCase().endsWith('species')) {
         image={substance.data.image_location}
         alt={substance.data.image_caption ?? substance.data.title}
         risk={risk([entry.id, substance.id], data)}
+        structure={card_structure(substance)}
       />
     )
   ))}

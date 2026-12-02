@@ -1,0 +1,35 @@
+---
+import { structure_svg } from "@src/structures";
+
+const { entry } = Astro.props;
+const structure = entry.data.structure;
+const svg = structure && structure_svg(entry.id);
+---
+
+{
+  svg && (
+    <figure class="not-prose m-0 flex flex-col">
+      <div class="mx-auto aspect-[4/3] w-full max-w-md text-gray-900 dark:text-slate-100" set:html={svg} />
+      <figcaption class="mt-2 text-center text-sm text-gray-600 dark:text-slate-400">
+        {structure.name && <span class="block font-medium text-gray-800 dark:text-slate-200">{structure.name.includes(" and ") ? "Representatives" : "Representative"}: {structure.name}</span>}
+        {structure.note && <span class="block">{structure.note}</span>}
+        {(structure.formula || structure.pubchem_cid) && (
+          <span class="block">
+            {structure.formula}
+            {structure.formula && structure.pubchem_cid && " · "}
+            {structure.pubchem_cid && (
+              <a
+                class="underline hover:no-underline"
+                href={`https://pubchem.ncbi.nlm.nih.gov/compound/${structure.pubchem_cid}`}
+                rel="noopener"
+                target="_blank"
+              >
+                PubChem {structure.pubchem_cid}
+              </a>
+            )}
+          </span>
+        )}
+      </figcaption>
+    </figure>
+  )
+}

@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import { risk_info } from "@src/risk_info";
 import { risk_to_bg } from "shared";
 
-const { href, title, image, alt, risk, category } = Astro.props;
+const { href, title, image, alt, risk, category, structure } = Astro.props;
 const info = risk ? risk_info(risk) : undefined;
 ---
 
@@ -24,7 +24,13 @@ const info = risk ? risk_info(risk) : undefined;
       {info && <span class="sr-only">: {info.label}</span>}
     </h3>
   </div>
-  <div class="mt-auto flex aspect-[4/3] items-center justify-center bg-white p-2">
-    <Image src={image} width={300} alt={alt} class="max-h-full w-auto max-w-full object-contain" />
-  </div>
+  {
+    structure ? (
+      <div class="mt-auto aspect-[4/3] p-2 text-gray-900 dark:text-slate-100" set:html={structure} />
+    ) : (
+      <div class="mt-auto flex aspect-[4/3] items-center justify-center bg-white p-2">
+        <Image src={image} width={300} alt={alt} class="max-h-full w-auto max-w-full object-contain" />
+      </div>
+    )
+  }
 </a>
