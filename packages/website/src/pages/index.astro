@@ -3,7 +3,7 @@ import data from "@public/risks.json";
 import Disclaimer from "@src/components/disclaimer.astro";
 import Grid from "@src/components/grid";
 import BaseLayout from "@src/layouts/BaseLayout.astro";
-import { risk_to_bg } from "shared";
+import { confidence, linkify, pair_key, risk, risk_to_bg } from "shared";
 import { getCollection } from "astro:content";
 import Icon from "heroicons-astro/Heroicon.astro";
 const pageTitle = "Combos";
@@ -14,12 +14,26 @@ for (let sub of substances) {
   let item = {
     title: sub.data.title,
     slug: sub.id,
+    category: sub.data.category,
     aka: sub.data.aka,
     fam: sub.data.family_members,
     img: sub.data.image_location,
     img_capt: sub.data.image_caption,
   };
   preact_data[sub.id] = item;
+}
+
+const ordering = data.drugs.map(linkify);
+let ratings = [];
+for (let i = 0; i < ordering.length; i++) {
+  for (let j = i + 1; j < ordering.length; j++) {
+    let pair = [ordering[i], ordering[j]];
+    let r = risk(pair, data);
+    let low = confidence(pair, data) === "Low confidence";
+    if (r !== "unknown" || low) {
+      ratings.push(`${pair_key(pair)}:${r === "unknown" ? "" : r}${low ? "!" : ""}`);
+    }
+  }
 }
 ---
 
@@ -107,6 +121,11 @@ for (let sub of substances) {
     >
   </span>
 
-  <Grid psych_data={preact_data} data={data} client:visible />
+  <Grid
+    psych_data={preact_data}
+    ordering={ordering}
+    ratings={ratings.join(",")}
+    client:visible
+  />
   <Disclaimer />
 </BaseLayout>

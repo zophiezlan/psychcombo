@@ -1,6 +1,41 @@
 import { Component, Fragment } from "preact";
-import type { RisksData } from "@src/risks";
-import { confidence, displayname, linkify, risk, risk_to_bg } from "shared";
+import { displayname, pair_key, risk_to_bg } from "shared";
+
+const STORAGE_KEY = "grid";
+const DEFAULT_CHOSEN = ["alcohol", "cannabis-species", "cocaine", "ketamine"];
+const CELL_REM = 9;
+const CELL = "border-r border-b border-slate-400 p-1 align-middle break-words hyphens-auto";
+const FILTERS = [
+  ["all", "All"],
+  ["compound", "Compounds"],
+  ["natural", "Natural sources"],
+] as const;
+type Filter = (typeof FILTERS)[number][0];
+
+interface Rating {
+  risk: string;
+  low_confidence: boolean;
+}
+
+function parse_ratings(encoded: string): Map<string, Rating> {
+  let out = new Map<string, Rating>();
+  for (let entry of encoded.split(",")) {
+    let [key, code = ""] = entry.split(":");
+    if (!key) continue;
+    out.set(key, {
+      risk: code.replace("!", "") || "unknown",
+      low_confidence: code.endsWith("!"),
+    });
+  }
+  return out;
+}
+
+function rating(ratings: Map<string, Rating>, a: string, b: string): Rating {
+  if (a === b) {
+    return { risk: "na", low_confidence: false };
+  }
+  return ratings.get(pair_key([a, b])) ?? { risk: "unknown", low_confidence: false };
+}
 
 interface SearchDatum {
   slug: string;
@@ -51,26 +86,13 @@ function search(
         .concat(datum.family_members || [])
         .concat(datum.aka || [])
         .join(",");
-      if (datum.terms.toLowerCase().search(query) != -1) {
+      if (datum.terms.toLowerCase().includes(query)) {
         populate_item(datum);
         out.push(datum);
       }
     }
   }
   return out;
-}
-
-interface DrugData {
-  drugs: string[];
-  [key: string]: any;
-}
-
-function slugs(data: DrugData): string[] {
-  let slugs: string[] = [];
-  for (let sub of data["drugs"]) {
-    slugs.push(linkify(sub));
-  }
-  return slugs;
 }
 
 interface HrefItems extends Array<string> {}
@@ -104,13 +126,10 @@ function title(items: string[], psych_data: PsychDataMap): string {
   }
 }
 
-function warn(i1: string, i2: string, data: RisksData): boolean {
-  return confidence([i1, i2], data) == "Low confidence";
-}
 interface GridTableProps {
   chosen: string[];
   ordering: string[];
-  data: RisksData;
+  ratings: Map<string, Rating>;
   psych_data: { [key: string]: any };
 }
 interface GridTableState {
@@ -123,14 +142,14 @@ class GridTable extends Component<GridTableProps, GridTableState> {
     i: {
       chosen: string[];
       ordering: string[];
-      data: RisksData;
+      ratings: Map<string, Rating>;
       psych_data: { [key: string]: any };
     },
     {}: {}
   ): preact.ComponentChild {
     let chosen: string[] = i.chosen;
     let ordering: string[] = i.ordering;
-    let data: RisksData = i.data;
+    let ratings = i.ratings;
     let psych_data: { [key: string]: any } = i.psych_data;
     let psychs: string[] = [];
     for (let ord of ordering) {
@@ -139,17 +158,18 @@ class GridTable extends Component<GridTableProps, GridTableState> {
       }
     }
     return (
-      <Fragment>
+      <div class="max-h-[80vh] overflow-auto border-2 border-slate-900 bg-white print:max-h-none print:overflow-visible">
         <table
-          class="w-full border-2 border-collapse border-slate-900 lg:text-lg md:text-md table-fixed text-sm"
+          class="border-separate border-spacing-0 lg:text-lg md:text-md table-fixed text-sm"
+          style={{ width: `max(100%, ${(psychs.length + 1) * CELL_REM}rem)` }}
           id="safety_grid"
         >
           <tbody>
-            <tr class="border border-grey-500 overflow-hidden p-1 topkey">
-              <th class="border border-grey-500 font-normal h-12">Grid</th>
+            <tr class="topkey">
+              <th class={`${CELL} sticky top-0 left-0 z-30 bg-white font-normal h-12`}>Grid</th>
               {psychs.map((item: string) => (
                 <Fragment key={item}>
-                  <th class="border border-grey-500 overflow-hidden p-1 font-normal">
+                  <th class={`${CELL} sticky top-0 z-20 bg-white font-normal`}>
                     <a
                       href={href([item])}
                       class="w-full block text-black font-medium h-full hover:no-underline underline"
@@ -163,23 +183,20 @@ class GridTable extends Component<GridTableProps, GridTableState> {
             {psychs.map((row: string) => (
               <Fragment key={row}>
                 <tr>
-                  <td class="border border-grey-500 overflow-hidden p-1 h-12 ">
+                  <th class={`${CELL} sticky left-0 z-10 bg-white font-normal text-left h-12`}>
                     <a
                       href={href([row])}
                       class="w-full block text-black font-medium h-full hover:no-underline underline"
                     >
                       {title([row], psych_data)}
                     </a>
-                  </td>
+                  </th>
                   {psychs.map((col: string) => (
                     <Fragment key={col}>
                       <td
-                        class={
-                          "border border-grey-500 overflow-hidden p-1 " +
-                          risk_to_bg(risk([row, col], data))
-                        }
+                        class={`${CELL} ${risk_to_bg(rating(ratings, row, col).risk) ?? "bg-white"}`}
                       >
-                        {warn(row, col, data) && (
+                        {rating(ratings, row, col).low_confidence && (
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             fill="none"
@@ -209,25 +226,65 @@ class GridTable extends Component<GridTableProps, GridTableState> {
             ))}
           </tbody>
         </table>
-      </Fragment>
+      </div>
     );
   }
 }
 
 interface GridProps {
-  data: RisksData;
+  ordering: string[];
+  ratings: string;
   psych_data: SearchDataMap;
 }
 interface GridState {
   value: string;
   checked_boxes: string[];
+  filter: Filter;
 }
 
 export default class Grid extends Component<GridProps, GridState> {
   state: GridState = {
     value: "",
-    checked_boxes: ["alcohol", "cannabis-species", "cocaine", "ketamine"],
+    checked_boxes: DEFAULT_CHOSEN,
+    filter: "all",
   };
+
+  ratings = parse_ratings(this.props.ratings);
+
+  componentDidMount(): void {
+    try {
+      let saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "null");
+      if (saved && Array.isArray(saved.checked_boxes)) {
+        let known = new Set(this.props.ordering);
+        this.setState({
+          checked_boxes: saved.checked_boxes.filter((s: string) => known.has(s)),
+          value: typeof saved.value === "string" ? saved.value : "",
+          filter: FILTERS.some(([f]) => f === saved.filter) ? saved.filter : "all",
+        });
+      }
+    } catch {}
+  }
+
+  componentDidUpdate(): void {
+    try {
+      let { checked_boxes, value, filter } = this.state;
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ checked_boxes, value, filter }));
+    } catch {}
+  }
+
+  reset = (): void => {
+    this.setState({ checked_boxes: DEFAULT_CHOSEN, value: "", filter: "all" });
+  };
+
+  isDefault(): boolean {
+    let { checked_boxes, value, filter } = this.state;
+    return (
+      value === "" &&
+      filter === "all" &&
+      checked_boxes.length === DEFAULT_CHOSEN.length &&
+      DEFAULT_CHOSEN.every((s) => checked_boxes.includes(s))
+    );
+  }
 
   isChecked = (target: string): boolean => {
     return this.state.checked_boxes.includes(target);
@@ -261,14 +318,19 @@ export default class Grid extends Component<GridProps, GridState> {
     this.setState({ checked_boxes });
   };
 
-  render(i: GridProps, { value }: GridState): preact.ComponentChild {
+  render(i: GridProps, { value, filter }: GridState): preact.ComponentChild {
     let query = this.state.value;
-    let ordering = slugs(i.data as DrugData);
+    let ordering = i.ordering;
     let psychs: SearchDatum[] = search(
       i.psych_data,
       query,
       ordering,
       this.state.checked_boxes
+    ).filter(
+      (item) =>
+        filter === "all" ||
+        item.category === filter ||
+        this.state.checked_boxes.includes(item.slug)
     );
     return (
       <Fragment>
@@ -276,7 +338,7 @@ export default class Grid extends Component<GridProps, GridState> {
         <GridTable
           chosen={this.state.checked_boxes}
           psych_data={i.psych_data}
-          data={i.data}
+          ratings={this.ratings}
           ordering={ordering}
         />
         <form class="my-6" onSubmit={this.onSubmit}>
@@ -340,6 +402,33 @@ export default class Grid extends Component<GridProps, GridState> {
             />
           </div>
         </form>
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 print:hidden">
+          <div role="group" aria-label="Show" class="inline-flex rounded-lg border border-gray-400 overflow-hidden">
+            {FILTERS.map(([key, label]) => (
+              <button
+                type="button"
+                aria-pressed={filter === key}
+                onClick={() => this.setState({ filter: key })}
+                class={
+                  "px-4 py-2 text-sm font-medium border-r border-gray-400 last:border-r-0 " +
+                  (filter === key
+                    ? "bg-gray-700 text-white"
+                    : "bg-white text-gray-900 hover:bg-gray-100")
+                }
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={this.reset}
+            disabled={this.isDefault()}
+            class="px-4 py-2 text-sm font-medium rounded-lg border border-gray-400 bg-white text-gray-900 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-default disabled:hover:bg-white"
+          >
+            Reset grid
+          </button>
+        </div>
         <ul class="w-full gap-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 md:grid-cols-4 xl:grid-cols-7 2xl:grid-cols-8 print:hidden">
           {psychs.map((item: SearchDatum) => (
             <Fragment key={item.slug}>

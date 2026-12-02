@@ -6,6 +6,7 @@ const psychoactivesCollection = defineCollection({
   loader: glob({ pattern: "**/*.mdx", base: "./src/content/psychoactives" }),
   schema: ({ image }) => z.object({
     title: z.string(),
+    category: z.enum(["compound", "natural", "practice"]),
     image_caption: z.string().optional(),
     image_location: image(),
     aka: z.array(z.string()).optional(),
