@@ -1,11 +1,5 @@
 ---
 const { title, data } = Astro.props;
-let id = Math.random().toString(36).slice(2);
-declare global {
-  interface Window {
-    drawChart: any;
-  }
-}
 ---
 
 <span class={!title && "hidden"}>
@@ -13,21 +7,24 @@ declare global {
     class="block rounded-lg my-6 bg-slate-100 p-6 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] max-w-2xl mx-auto"
   >
     <h2>{title}</h2>
-    <canvas id={id}></canvas>
+    <canvas data-duration-chart={JSON.stringify(data)}></canvas>
   </div>
 </span>
-<script is:inline define:vars={{ data, id }}>
-  window.addEventListener("load", () => {
-    window.drawChart(id, data);
-  });
-</script>
 <script>
   import Chart from "chart.js/auto";
   import { DateTime, Duration } from "luxon";
   import "chartjs-adapter-luxon";
-  window.drawChart = function (targetId: string, duration_chart: { onset: string; coming_up: string; plateau: string; coming_down: string; }) {
+
+  document.addEventListener("astro:page-load", () => {
+    for (const canvas of document.querySelectorAll<HTMLCanvasElement>("canvas[data-duration-chart]")) {
+      if (!Chart.getChart(canvas)) {
+        drawChart(canvas, JSON.parse(canvas.dataset.durationChart!));
+      }
+    }
+  });
+
+  function drawChart(ctx: HTMLCanvasElement, duration_chart: { onset: string; coming_up: string; plateau: string; coming_down: string; }) {
     const now = DateTime.fromISO("12:00");
-    const ctx: any = document.getElementById(targetId);
     let onset = Duration.fromISO("PT" + duration_chart.onset.toUpperCase());
     let coming_up = Duration.fromISO(
       "PT" + duration_chart.coming_up.toUpperCase()
@@ -113,5 +110,5 @@ declare global {
         },
       },
     });
-  };
+  }
 </script>
