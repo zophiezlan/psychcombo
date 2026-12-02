@@ -1,0 +1,29 @@
+---
+import { Image } from "astro:assets";
+import { risk_info } from "@src/risk_info";
+import { risk_to_bg } from "shared";
+
+const { href, title, image, alt, risk } = Astro.props;
+const info = risk ? risk_info(risk) : undefined;
+---
+
+<a
+  href={href}
+  class="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition hover:border-gray-400 hover:shadow-md dark:border-slate-700 dark:bg-slate-800 dark:hover:border-slate-500"
+>
+  <div
+    class:list={[
+      "flex min-h-14 items-start gap-2 px-3 py-2",
+      info ? ["text-black", risk_to_bg(risk) ?? risk_to_bg("unknown")] : "text-gray-800 dark:text-slate-100",
+    ]}
+  >
+    {info && <span class="mt-0.5 h-5 w-5 shrink-0" set:html={info.icon} />}
+    <h3 class="min-w-0 text-sm font-bold leading-snug break-words hyphens-auto sm:text-base">
+      {title}
+      {info && <span class="sr-only">: {info.label}</span>}
+    </h3>
+  </div>
+  <div class="flex aspect-[4/3] items-center justify-center bg-white p-2">
+    <Image src={image} width={300} alt={alt} class="max-h-full w-auto max-w-full object-contain" />
+  </div>
+</a>

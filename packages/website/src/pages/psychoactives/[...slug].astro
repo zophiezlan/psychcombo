@@ -19,6 +19,8 @@ import Disclaimer from '@src/components/disclaimer.astro';
 import Icon from "heroicons-astro/Heroicon.astro";
 import { combo, risk, linkify, risk_to_bg } from 'shared';
 import Chart from '@src/components/chart.astro';
+import RiskKey from '@src/components/risk_key.astro';
+import SubstanceCard from '@src/components/substance_card.astro';
 import "@src/styles/global.css";
 
 let family_copy = `${entry.data.title} is not just one drug; ${entry.data.title} is a group of drugs. Drugs in this group include ${(entry.data.family_members||[]).join(', ')}. Drugs within the same group can have very different dosages and very different effects.`
@@ -28,9 +30,9 @@ if (entry.data.title.toLowerCase().endsWith('species')) {
 ---
 <BaseLayout pageTitle={entry.data.title} metaDescription={`Psychoactives information. This is the page for harm reduction to learn about safety risks for ${entry.data.title}, ${(entry.data.family_members||[]).concat(entry.data.aka||[]).join(', ')}`}>
 
-  <article class="prose lg:prose-xl mx-auto">
+  <article class="prose lg:prose-xl mx-auto dark:prose-invert">
     <h2> {entry.data.title} </h2>
-    <figure class="mb-1 max-w-2-xl relative ">
+    <figure class="mb-1 max-w-2-xl relative rounded-lg bg-white">
     <img
       class="mb-4 h-auto max-w-full rounded-lg align-middle leading-none shadow-lg"
       alt={entry.data.image_caption}
@@ -39,7 +41,7 @@ if (entry.data.title.toLowerCase().endsWith('species')) {
 
     </figure>
     {entry.data.warnings &&
-      <p class:list={risk_to_bg('SR')} class = "rounded">WARNING: {entry.data.warnings}</p>
+      <p class:list={risk_to_bg('SR')} class = "rounded px-3 py-2 text-black">WARNING: {entry.data.warnings}</p>
     }
     {entry.data.family_members &&
     <p>{family_copy}</p>
@@ -87,32 +89,20 @@ if (entry.data.title.toLowerCase().endsWith('species')) {
   </article>
 
   <span class="print:break-after-page"></span>
-<h2 class=" mx-auto text-xl  mb-4">Combined with: </h2>
-<span class="grid grid-cols-2 lg:grid-cols-3 print:my-4">
-    <span class:list={risk_to_bg('SR')} class = "text-m font-medium m-2 px-2.5 py-0.5 rounded"> Significant Risk</span>
-    <span class:list={risk_to_bg('GR')} class = "text-m font-medium m-2 px-2.5 py-0.5 rounded"> Greater Risk</span>
-    <span class:list={risk_to_bg('MR')} class = "text-m font-medium m-2 px-2.5 py-0.5 rounded"> Minor Risk</span>
-    <span class:list={risk_to_bg('LRS')} class = "text-m font-medium m-2 px-2.5 py-0.5 rounded"> Low Risk Synergy</span>
-    <span class:list={risk_to_bg('LRD')} class = "text-m font-medium m-2 px-2.5 py-0.5 rounded"> Low Risk Decrease</span>
-    <span class:list={risk_to_bg('LRNS')} class = "text-m font-medium m-2 px-2.5 py-0.5 rounded"> Low Risk No Synergy</span>
-  </span>
-<div class="container px-6 mx-auto">
-  <span class="grid w-full gap-6 grid-cols-2 md:grid-cols-4 lg:grid-cols-5">
+<h2 class="mx-auto max-w-screen-xl text-xl font-bold mb-2">Combined with: </h2>
+<RiskKey confidence={false} />
+<div class="mx-auto grid max-w-screen-xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
   {substances.map((substance) => (
-  (substance.id != value) && <a href={`${import.meta.env.BASE_URL}combos/` + linkify(combo([substance.id,value])) + '/'} class="bg-white border border-gray-200 rounded-lg shadow hover:bg-gray-100 h-auto">
-      <div class="p-4 h-24">
-          <h3 class="p-1 text-2xl font-bold tracking-tight text-gray-600 rounded-lg" class:list={risk_to_bg(risk([entry.id,substance.id], data))} >{substance.data.title}</h3>
-      </div>
-      <img
-        class="h-auto max-w-full rounded-lg align-middle leading-none shadow-lg"
-        width="300"
-        alt={substance.data.image_caption}
-        {...substance.data.image_location}
+    substance.id != value && (
+      <SubstanceCard
+        href={`${import.meta.env.BASE_URL}combos/${linkify(combo([substance.id, value]))}/`}
+        title={substance.data.title}
+        image={substance.data.image_location}
+        alt={substance.data.image_caption ?? substance.data.title}
+        risk={risk([entry.id, substance.id], data)}
       />
-    </a>
-
+    )
   ))}
-  </span>
 </div>
 <Disclaimer />
 </BaseLayout>

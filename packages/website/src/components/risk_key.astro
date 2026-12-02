@@ -1,0 +1,26 @@
+---
+import { LOW_CONFIDENCE_ICON, RISK_CODES, RISK_INFO } from "@src/risk_info";
+import { risk_to_bg } from "shared";
+
+const { confidence = true } = Astro.props;
+const codes = [...RISK_CODES, "unknown"];
+---
+
+<ul class="my-4 flex flex-wrap items-center justify-center gap-2 text-sm font-medium" aria-label="Risk colour key">
+  {
+    codes.map((code) => (
+      <li class:list={["inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-black", risk_to_bg(code)]}>
+        <span class="h-4 w-4 shrink-0" set:html={RISK_INFO[code].icon} />
+        {RISK_INFO[code].label}
+      </li>
+    ))
+  }
+  {
+    confidence && (
+      <li class="inline-flex items-center gap-1.5 px-1 py-1">
+        <span class="h-5 w-5 shrink-0" set:html={LOW_CONFIDENCE_ICON} />
+        Low confidence in the rating
+      </li>
+    )
+  }
+</ul>

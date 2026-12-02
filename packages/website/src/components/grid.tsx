@@ -1,10 +1,10 @@
 import { Component, Fragment } from "preact";
 import { displayname, pair_key, risk_to_bg } from "shared";
+import { LOW_CONFIDENCE_ICON, RISK_INFO } from "@src/risk_info";
 
 const STORAGE_KEY = "grid";
 const DEFAULT_CHOSEN = ["alcohol", "cannabis-species", "cocaine", "ketamine"];
-const CELL_REM = 9;
-const CELL = "border-r border-b border-slate-400 p-1 align-middle break-words hyphens-auto";
+const CELL = "border-r border-b border-slate-400 p-1 align-middle break-words hyphens-auto dark:border-slate-600";
 const FILTERS = [
   ["all", "All"],
   ["compound", "Compounds"],
@@ -157,23 +157,22 @@ class GridTable extends Component<GridTableProps, GridTableState> {
         psychs.push(ord);
       }
     }
+    let head_cell = `${CELL} sticky bg-white dark:bg-slate-900 font-normal`;
+    let head_link = "block h-full w-full font-medium text-black underline hover:no-underline dark:text-slate-100";
     return (
-      <div class="max-h-[80vh] overflow-auto border-2 border-slate-900 bg-white print:max-h-none print:overflow-visible">
+      <div class="max-h-[75vh] overflow-auto border-2 border-slate-900 bg-white [--cell:3.75rem] [--head:6rem] sm:[--cell:9rem] sm:[--head:9rem] dark:border-slate-500 dark:bg-slate-900 print:max-h-none print:overflow-visible">
         <table
-          class="border-separate border-spacing-0 lg:text-lg md:text-md table-fixed text-sm"
-          style={{ width: `max(100%, ${(psychs.length + 1) * CELL_REM}rem)` }}
+          class="border-separate border-spacing-0 table-fixed text-[11px] leading-tight sm:text-sm sm:leading-normal md:text-base lg:text-lg"
+          style={{ width: `max(100%, calc(var(--head) + ${psychs.length} * var(--cell)))` }}
           id="safety_grid"
         >
           <tbody>
             <tr class="topkey">
-              <th class={`${CELL} sticky top-0 left-0 z-30 bg-white font-normal h-12`}>Grid</th>
+              <th class={`${head_cell} top-0 left-0 z-30 h-12 w-[var(--head)]`}>Grid</th>
               {psychs.map((item: string) => (
                 <Fragment key={item}>
-                  <th class={`${CELL} sticky top-0 z-20 bg-white font-normal`}>
-                    <a
-                      href={href([item])}
-                      class="w-full block text-black font-medium h-full hover:no-underline underline"
-                    >
+                  <th class={`${head_cell} top-0 z-20 w-[var(--cell)]`}>
+                    <a href={href([item])} class={head_link}>
                       {title([item], psych_data)}
                     </a>
                   </th>
@@ -183,44 +182,48 @@ class GridTable extends Component<GridTableProps, GridTableState> {
             {psychs.map((row: string) => (
               <Fragment key={row}>
                 <tr>
-                  <th class={`${CELL} sticky left-0 z-10 bg-white font-normal text-left h-12`}>
-                    <a
-                      href={href([row])}
-                      class="w-full block text-black font-medium h-full hover:no-underline underline"
-                    >
+                  <th class={`${head_cell} left-0 z-10 h-12 text-left`}>
+                    <a href={href([row])} class={head_link}>
                       {title([row], psych_data)}
                     </a>
                   </th>
-                  {psychs.map((col: string) => (
-                    <Fragment key={col}>
-                      <td
-                        class={`${CELL} ${risk_to_bg(rating(ratings, row, col).risk) ?? "bg-white"}`}
-                      >
-                        {rating(ratings, row, col).low_confidence && (
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke-width="1.5"
-                            stroke="currentColor"
-                            class="w-6 h-6, inline"
-                          >
-                            <path
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"
-                            />
-                          </svg>
-                        )}
-                        <a
-                          href={href([row, col])}
-                          class="w-full block text-black font-medium h-full hover:no-underline underline"
+                  {psychs.map((col: string) => {
+                    let r = rating(ratings, row, col);
+                    let info = RISK_INFO[r.risk];
+                    let name = title([row, col], psych_data);
+                    return (
+                      <Fragment key={col}>
+                        <td
+                          class={`${CELL} ${risk_to_bg(r.risk) ?? "bg-white dark:bg-slate-900 dark:text-slate-100"} text-black`}
                         >
-                          {title([row, col], psych_data)}
-                        </a>
-                      </td>
-                    </Fragment>
-                  ))}
+                          <a
+                            href={href([row, col])}
+                            aria-label={info ? `${name}: ${info.label}${r.low_confidence ? ", low confidence" : ""}` : name}
+                            class="flex h-10 items-center justify-center gap-0.5 text-current sm:hidden"
+                          >
+                            {info && <span class="h-5 w-5" dangerouslySetInnerHTML={{ __html: info.icon }} />}
+                            {r.low_confidence && <span class="h-4 w-4" dangerouslySetInnerHTML={{ __html: LOW_CONFIDENCE_ICON }} />}
+                            {!info && "—"}
+                          </a>
+                          <span class="hidden sm:block">
+                            {r.low_confidence && (
+                              <span
+                                class="inline-block h-6 w-6"
+                                title="Low confidence in this rating"
+                                dangerouslySetInnerHTML={{ __html: LOW_CONFIDENCE_ICON }}
+                              />
+                            )}
+                            <a
+                              href={href([row, col])}
+                              class="block h-full w-full font-medium text-current underline hover:no-underline"
+                            >
+                              {name}
+                            </a>
+                          </span>
+                        </td>
+                      </Fragment>
+                    );
+                  })}
                 </tr>
               </Fragment>
             ))}
@@ -396,24 +399,24 @@ export default class Grid extends Component<GridProps, GridState> {
               autocomplete="off"
               type="search"
               id="search-grid"
-              class="w-full block text-black focus:ring-blue-500 focus:ring-blue-500 bg-gray-50 border border-gray-300 border-gray-600 focus:border-blue-50 focus:border-blue-500 p-4 pl-10 placeholder-gray-400 rounded-lg text-gray-900 text-sm print:hidden"
+              class="w-full block bg-gray-50 border border-gray-400 focus:ring-blue-500 focus:border-blue-500 p-4 pl-10 placeholder-gray-500 rounded-lg text-gray-900 text-sm dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100 dark:placeholder-slate-400 print:hidden"
               placeholder="Search"
               required
             />
           </div>
         </form>
         <div class="flex flex-wrap items-center justify-between gap-3 mb-6 print:hidden">
-          <div role="group" aria-label="Show" class="inline-flex rounded-lg border border-gray-400 overflow-hidden">
+          <div role="group" aria-label="Show" class="inline-flex rounded-lg border border-gray-400 overflow-hidden dark:border-slate-600">
             {FILTERS.map(([key, label]) => (
               <button
                 type="button"
                 aria-pressed={filter === key}
                 onClick={() => this.setState({ filter: key })}
                 class={
-                  "px-4 py-2 text-sm font-medium border-r border-gray-400 last:border-r-0 " +
+                  "px-4 py-2 text-sm font-medium border-r border-gray-400 last:border-r-0 dark:border-slate-600 " +
                   (filter === key
-                    ? "bg-gray-700 text-white"
-                    : "bg-white text-gray-900 hover:bg-gray-100")
+                    ? "bg-gray-700 text-white dark:bg-slate-200 dark:text-slate-900"
+                    : "bg-white text-gray-900 hover:bg-gray-100 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700")
                 }
               >
                 {label}
@@ -424,12 +427,12 @@ export default class Grid extends Component<GridProps, GridState> {
             type="button"
             onClick={this.reset}
             disabled={this.isDefault()}
-            class="px-4 py-2 text-sm font-medium rounded-lg border border-gray-400 bg-white text-gray-900 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-default disabled:hover:bg-white"
+            class="px-4 py-2 text-sm font-medium rounded-lg border border-gray-400 bg-white text-gray-900 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-default disabled:hover:bg-white dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 dark:disabled:hover:bg-slate-800"
           >
             Reset grid
           </button>
         </div>
-        <ul class="w-full gap-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 md:grid-cols-4 xl:grid-cols-7 2xl:grid-cols-8 print:hidden">
+        <ul class="w-full gap-3 sm:gap-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 md:grid-cols-4 xl:grid-cols-7 2xl:grid-cols-8 print:hidden">
           {psychs.map((item: SearchDatum) => (
             <Fragment key={item.slug}>
               <li>
@@ -443,16 +446,16 @@ export default class Grid extends Component<GridProps, GridState> {
                   onClick={this.toggle}
                 />
                 <label
-                  class="w-full rounded-lg bg-white border-2 border-gray-400 cursor-pointer hover:text-gray-300 inline-flex items-center justify-between p-5 peer-checked:bg-gray-600 peer-checked:border-blue-600 peer-checked:text-gray-300 peer-checked:text-gray-50 text-gray-1000"
+                  class="flex h-full w-full cursor-pointer flex-col gap-2 rounded-lg border-2 border-gray-300 bg-white p-3 text-gray-900 hover:border-gray-500 peer-checked:border-blue-600 peer-checked:bg-gray-700 peer-checked:text-white dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-400 dark:peer-checked:border-blue-400 dark:peer-checked:bg-blue-950"
                   for={item.slug}
                 >
-                  <div class="block">
-                    <div class="w-full lg:text-lg font-semibold searchable-title text-md">
+                  <div class="flex h-full flex-col gap-2">
+                    <div class="w-full font-semibold leading-snug break-words hyphens-auto searchable-title text-sm sm:text-base lg:text-lg">
                       {item.displayname}
                     </div>
                     <img
                       alt={item.img_capt}
-                      class="rounded-lg align-middle h-auto leading-none shadow-lg"
+                      class="mt-auto aspect-[4/3] w-full rounded-md bg-white object-contain p-1"
                       decoding="async"
                       loading="lazy"
                       {...item.img}
