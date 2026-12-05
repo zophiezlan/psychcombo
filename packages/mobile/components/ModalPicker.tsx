@@ -1,7 +1,9 @@
+import CategoryFilter from "@/components/CategoryFilter";
+import { type Filter } from "@/lib/fetchData";
+import { type PsychEntry } from "@/lib/types";
 import React from "react";
 import { FlatList, Modal, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { type PsychEntry } from "@/lib/types";
 
 type ModalPickerProps = {
   modalVisible: boolean;
@@ -10,6 +12,10 @@ type ModalPickerProps = {
   psychs: Record<string, PsychEntry>;
   isChecked: (target: string) => boolean;
   toggle: (target: string) => void;
+  filter: Filter;
+  setFilter: (filter: Filter) => void;
+  reset: () => void;
+  isDefault: boolean;
 };
 
 const ModalPicker = ({
@@ -19,51 +25,65 @@ const ModalPicker = ({
   psychs,
   isChecked,
   toggle,
+  filter,
+  setFilter,
+  reset,
+  isDefault,
 }: ModalPickerProps) => {
+  const shown = mainlist.filter(
+    (slug) => filter === "all" || psychs[slug]?.data?.category === filter || isChecked(slug),
+  );
   return (
     <Modal
       animationType="slide"
       transparent={false}
       visible={modalVisible}
-      className="modalView m-5 bg-white rounded-lg p-9 flex items-center shadow-lg shadow-black/25"
       onRequestClose={() => setModalVisible(false)}
     >
-      <SafeAreaView className="flex-1 bg-white">
-        <Pressable
-          className="bg-violet-400 rounded-lg text-xl p-2 m-2"
-          onPress={() => setModalVisible(false)}
-        >
-          <Text className="text-white font-bold text-center">Hide Picker</Text>
+      <SafeAreaView className="flex-1 bg-white dark:bg-slate-950">
+        <Pressable className="m-2 rounded-lg bg-violet-500 p-2" onPress={() => setModalVisible(false)}>
+          <Text className="text-center font-bold text-white">Hide Picker</Text>
         </Pressable>
-
-        <View className="container">
-          <View className="flex flex-wrap justify-center flex-row">
-            <FlatList
-              data={mainlist}
-              numColumns={3}
-              renderItem={({ item }) => (
-                <Pressable
-                  onPressIn={() => toggle(item)}
-                  unstable_pressDelay={50}
-                >
-                  <View
-                    className={
-                      "w-36 h-12 m-1 rounded-lg p-1 border-solid border-2 border-slate-200" +
-                      (isChecked(item) ? " bg-indigo-500 " : " bg-slate-50 ")
-                    }
-                  >
-                    <Text
-                      className={isChecked(item) ? "text-white" : "text-black"}
-                    >
-                      {psychs[item]?.data?.title}
-                    </Text>
-                  </View>
-                </Pressable>
-              )}
-              keyExtractor={(item) => item}
-            />
-          </View>
+        <View className="mx-2 mb-2 flex-row flex-wrap items-center justify-between gap-2">
+          <CategoryFilter value={filter} onChange={setFilter} />
+          <Pressable
+            onPress={reset}
+            disabled={isDefault}
+            className={`rounded-lg border border-gray-400 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 ${isDefault ? "opacity-50" : ""}`}
+          >
+            <Text className="text-sm font-medium text-gray-900 dark:text-slate-100">Reset grid</Text>
+          </Pressable>
         </View>
+        <FlatList
+          data={shown}
+          numColumns={3}
+          contentContainerClassName="px-1 pb-6"
+          renderItem={({ item }) => {
+            const on = isChecked(item);
+            return (
+              <Pressable
+                className="w-1/3 p-1"
+                onPressIn={() => toggle(item)}
+                unstable_pressDelay={50}
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: on }}
+              >
+                <View
+                  className={`min-h-12 justify-center rounded-lg border-2 p-2 ${
+                    on
+                      ? "border-blue-600 bg-gray-700 dark:border-blue-400 dark:bg-blue-950"
+                      : "border-gray-300 bg-white dark:border-slate-600 dark:bg-slate-800"
+                  }`}
+                >
+                  <Text className={`text-sm font-semibold ${on ? "text-white" : "text-gray-900 dark:text-slate-100"}`}>
+                    {psychs[item]?.data?.title}
+                  </Text>
+                </View>
+              </Pressable>
+            );
+          }}
+          keyExtractor={(item) => item}
+        />
       </SafeAreaView>
     </Modal>
   );

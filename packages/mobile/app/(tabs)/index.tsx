@@ -1,54 +1,52 @@
 import GridCell from "@/components/GridCell";
-import KeySection from "@/components/KeySection";
+import KeySection, { RiskKey } from "@/components/KeySection";
 import ModalPicker from "@/components/ModalPicker";
 import {
   cachedPsychs,
   cachedRisks,
+  DEFAULT_CHOSEN,
+  type Filter,
   gridState,
+  saveFilter,
   saveGridState,
+  savedFilter,
 } from "@/lib/fetchData";
 import { type PsychEntry } from "@/lib/types";
 import React, { useEffect, useMemo, useState } from "react";
-import {
-  FlatList,
-  Pressable,
-  ScrollView,
-  SectionList,
-  Text,
-  View,
-} from "react-native";
+import { FlatList, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+const FILTER_KEY = "gridFilter";
+
 const App = () => {
-  const [mainlist, setMainlist] = useState<any[]>([]);
+  const [mainlist, setMainlist] = useState<string[]>([]);
   const [risks, setRisks] = useState<any>(null);
   const [psychs, setPsychs] = useState<Record<string, PsychEntry>>({});
   const [isLoading, setIsLoading] = useState(true);
   const [modalVisible, setModalVisible] = useState(false);
-  const [currentState, setState] = useState<{
-    checked_boxes: { [key: string]: boolean };
-  }>({ checked_boxes: {} });
+  const [filter, setFilter] = useState<Filter>("all");
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const fetchAndSetData = async () => {
       try {
-        const [psychs, risks, preselected] = await Promise.all([
+        const [psychs, risks, preselected, filter] = await Promise.all([
           cachedPsychs(),
           cachedRisks(),
           gridState(),
+          savedFilter(FILTER_KEY),
         ]);
         const idx: Record<string, PsychEntry> = {};
-        const mainlist: string[] = [];
-        const list: { [key: string]: boolean } = {};
+        const list: Record<string, boolean> = {};
         for (const sub of psychs) {
           idx[sub.slug] = sub;
-          mainlist.push(sub.slug);
           list[sub.slug] = preselected.includes(sub.slug);
         }
         setRisks(risks);
-        setState({ checked_boxes: list });
+        setChecked(list);
         setPsychs(idx);
-        setMainlist(mainlist);
+        setMainlist(psychs.map((p) => p.slug));
+        setFilter(filter);
         setIsLoading(false);
       } catch (error) {
         console.error("Error fetching data:", error);
@@ -59,38 +57,27 @@ const App = () => {
     fetchAndSetData();
   }, []);
 
-  const isChecked = (target: string) => {
-    return currentState.checked_boxes[target];
-  };
-  const toggle = (target: string) => {
-    setState((prev) => ({
-      checked_boxes: {
-        ...prev.checked_boxes,
-        [target]: !prev.checked_boxes[target],
-      },
-    }));
-  };
+  const chosen = useMemo(() => mainlist.filter((slug) => checked[slug]), [mainlist, checked]);
 
   useEffect(() => {
-    if (isLoading) {
-      return;
-    }
-    const saved: string[] = [];
-    for (const [key, val] of Object.entries(currentState.checked_boxes)) {
-      if (val) {
-        saved.push(key);
-      }
-    }
-    saveGridState(saved);
-  }, [currentState, isLoading]);
+    if (!isLoading) saveGridState(chosen);
+  }, [chosen, isLoading]);
+
+  useEffect(() => {
+    if (!isLoading) saveFilter(FILTER_KEY, filter);
+  }, [filter, isLoading]);
+
+  const isChecked = (target: string) => !!checked[target];
+  const toggle = (target: string) => setChecked((prev) => ({ ...prev, [target]: !prev[target] }));
+  const reset = () => {
+    setChecked(Object.fromEntries(mainlist.map((slug) => [slug, DEFAULT_CHOSEN.includes(slug)])));
+    setFilter("all");
+  };
+  const isDefault =
+    filter === "all" && chosen.length === DEFAULT_CHOSEN.length && DEFAULT_CHOSEN.every((s) => checked[s]);
 
   const { chart, grid } = useMemo(() => {
-    const chart = [""];
-    for (const [key, val] of Object.entries(currentState.checked_boxes)) {
-      if (val) {
-        chart.push(key);
-      }
-    }
+    const chart = ["", ...chosen];
     const grid: string[][] = [];
     for (const subcol of chart) {
       for (const subrow of chart) {
@@ -98,13 +85,11 @@ const App = () => {
       }
     }
     return { chart, grid };
-  }, [currentState.checked_boxes]);
+  }, [chosen]);
 
   return (
-    <SafeAreaView className="flex-1">
-      <Text className="bg-rose-400 bg-orange-400 bg-amber-200 bg-cyan-100 bg-violet-400 bg-blue-300 bg-slate-300"></Text>
-
-      <View className="flex-1 m-2">
+    <SafeAreaView className="flex-1 bg-white dark:bg-slate-950">
+      <View className="m-2 flex-1">
         <ModalPicker
           modalVisible={modalVisible}
           setModalVisible={setModalVisible}
@@ -112,46 +97,46 @@ const App = () => {
           psychs={psychs}
           isChecked={isChecked}
           toggle={toggle}
+          filter={filter}
+          setFilter={setFilter}
+          reset={reset}
+          isDefault={isDefault}
         />
 
-        <Pressable
-          className="bg-violet-400 p-2 m-2 rounded-lg"
-          onPress={() => setModalVisible(true)}
-        >
-          <Text className="text-white font-bold text-center">Show Picker</Text>
-        </Pressable>
+        <View className="m-2 flex-row gap-2">
+          <Pressable className="flex-1 rounded-lg bg-violet-500 p-2" onPress={() => setModalVisible(true)}>
+            <Text className="text-center font-bold text-white">Show Picker</Text>
+          </Pressable>
+          <Pressable
+            onPress={reset}
+            disabled={isDefault}
+            className={`rounded-lg border border-gray-400 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 ${isDefault ? "opacity-50" : ""}`}
+          >
+            <Text className="font-medium text-gray-900 dark:text-slate-100">Reset</Text>
+          </Pressable>
+        </View>
         {!modalVisible && (
-          <ScrollView className="container">
-            <SectionList
-              horizontal={true}
-              sections={[
-                {
-                  title: "",
-                  data: [grid],
-                  renderItem: ({ item }) => (
-                    <FlatList
-                      key={JSON.stringify(chart)}
-                      data={item}
-                      numColumns={chart.length}
-                      renderItem={({ item }) => (
-                        <GridCell
-                          item={item}
-                          psychs={psychs}
-                          risks={risks}
-                          isLoading={isLoading}
-                        />
-                      )}
-                      keyExtractor={(item, index) => `${item[0]}-${item[1]}-${index}`}
-                    />
-                  ),
-                },
-              ]}
-              renderSectionHeader={({ section: { title } }) => (
-                <Text className="text-lg font-bold">{title}</Text>
-              )}
-              keyExtractor={(_, index) => index.toString()}
-            />
-
+          <ScrollView>
+            <RiskKey />
+            <ScrollView horizontal className="border-2 border-slate-900 dark:border-slate-500">
+              <FlatList
+                key={chart.join(",")}
+                data={grid}
+                numColumns={chart.length}
+                scrollEnabled={false}
+                renderItem={({ item, index }) => (
+                  <GridCell
+                    item={item}
+                    index={index}
+                    columns={chart.length}
+                    psychs={psychs}
+                    risks={risks}
+                    isLoading={isLoading}
+                  />
+                )}
+                keyExtractor={(item, index) => `${item[0]}-${item[1]}-${index}`}
+              />
+            </ScrollView>
             <KeySection />
           </ScrollView>
         )}

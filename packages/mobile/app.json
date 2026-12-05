@@ -6,9 +6,9 @@
     "orientation": "default",
     "icon": "./assets/images/splash_icon.png",
     "scheme": "psychcombo",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "userInterfaceStyle": "light",
+      "userInterfaceStyle": "automatic",
       "supportsTablet": true,
       "bundleIdentifier": "com.mastfish.psychcombo",
       "infoPlist": {
@@ -16,7 +16,7 @@
       }
     },
     "android": {
-      "userInterfaceStyle": "light",
+      "userInterfaceStyle": "automatic",
       "package": "com.mastfish.psychcombo",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/splash_icon.png",

@@ -1,9 +1,9 @@
 import React, { useCallback } from "react";
-import { FlatList, View } from "react-native";
+import { FlatList, useColorScheme, View } from "react-native";
 import { useMarkdown, type useMarkdownHookOptions } from "react-native-marked";
 
 const MarkdownList = ({ str }: { str: string }) => {
-  const colorScheme = "light";
+  const colorScheme = useColorScheme() === "dark" ? "dark" : "light";
   const options: useMarkdownHookOptions = {
     colorScheme,
   };
@@ -26,7 +26,7 @@ const MarkdownList = ({ str }: { str: string }) => {
         maxToRenderPerBatch={8}
         initialNumToRender={8}
         style={{
-          backgroundColor: colorScheme === "light" ? "#ffffff" : "#000000",
+          backgroundColor: colorScheme === "light" ? "#ffffff" : "#020617",
         }}
         data={rnElements}
         renderItem={renderItem}

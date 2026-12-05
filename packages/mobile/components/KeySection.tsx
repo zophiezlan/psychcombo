@@ -1,90 +1,51 @@
-import { risk_to_bg } from "shared";
-import React, { Fragment } from "react";
+import { LowConfidenceIcon, RiskIcon } from "@/components/RiskIcon";
+import { useInk } from "@/lib/theme";
+import React from "react";
 import { Text, View } from "react-native";
+import { RISK_CODES, RISK_INFO, risk_to_bg } from "shared";
 
-import AntDesign from "@expo/vector-icons/AntDesign";
+const CODES = [...RISK_CODES, "unknown"];
+
+export const RiskKey = React.memo(function RiskKey() {
+  const { text } = useInk();
+  return (
+    <View className="my-2 flex-row flex-wrap gap-2" accessibilityLabel="Risk colour key">
+      {CODES.map((code) => (
+        <View key={code} className={`flex-row items-center gap-1.5 rounded-md px-2.5 py-1 ${risk_to_bg(code)}`}>
+          <RiskIcon risk={code} size={16} />
+          <Text className="text-sm font-medium text-black">{RISK_INFO[code].label}</Text>
+        </View>
+      ))}
+      <View className="flex-row items-center gap-1.5 px-1 py-1">
+        <LowConfidenceIcon size={18} color={text} />
+        <Text className="text-sm font-medium text-gray-900 dark:text-slate-100">Low confidence in the rating</Text>
+      </View>
+    </View>
+  );
+});
 
 const KeySection = React.memo(function KeySection() {
   return (
-    <Fragment>
-      <Text className="text-xl font-bold">Key</Text>
-      <View className="flex flex-wrap flex-row">
-        <Text
-          className={`${risk_to_bg(
-            "SR"
-          )} text-m font-medium m-2 px-2.5 py-0.5 rounded w-32`}
-        >
-          Significant Risk
-        </Text>
-        <Text
-          className={`${risk_to_bg(
-            "GR"
-          )} text-m font-medium m-2 px-2.5 py-0.5 rounded w-32`}
-        >
-          Greater Risk
-        </Text>
-        <Text
-          className={`${risk_to_bg(
-            "MR"
-          )} text-m font-medium m-2 px-2.5 py-0.5 rounded w-32`}
-        >
-          Minor Risk
-        </Text>
-        <Text
-          className={`${risk_to_bg(
-            "LRS"
-          )} text-m font-medium m-2 px-2.5 py-0.5 rounded w-32`}
-        >
-          Low Risk Synergy
-        </Text>
-        <Text
-          className={`${risk_to_bg(
-            "LRD"
-          )} text-m font-medium m-2 px-2.5 py-0.5 rounded w-32`}
-        >
-          Low Risk Decrease
-        </Text>
-        <Text
-          className={`${risk_to_bg(
-            "LRNS"
-          )} text-m font-medium m-2 px-2.5 py-0.5 rounded w-32`}
-        >
-          Low Risk No Synergy
-        </Text>
+    <View className="m-1">
+      <View className="my-3 rounded-lg bg-gray-50 p-3 dark:bg-slate-800">
+        <Text className="text-lg font-bold text-gray-900 dark:text-slate-100">Key</Text>
+        <Text className="text-gray-800 dark:text-slate-200">Risk = danger or hazard</Text>
+        <Text className="text-gray-800 dark:text-slate-200">Synergy = increased effects, or new effects</Text>
+        <Text className="text-gray-800 dark:text-slate-200">Decrease = reduced effects</Text>
       </View>
-      <Text className="flex space-x-4">
-        <AntDesign
-          name="exclamation-circle"
-          size={24}
-          color="black"
-          className="h-7 w-7 inline"
-        />
-        = low confidence in the risk rating
+      <Text className="text-xl font-bold text-gray-900 dark:text-slate-100">Psychoactive Combination Matrix</Text>
+      <Text className="mt-2 font-bold text-gray-900 dark:text-slate-100">What this chart tells you</Text>
+      <Text className="mb-3 text-gray-500 dark:text-slate-400">How risky it is when you combine two psychoactives.</Text>
+      <Text className="font-bold text-gray-900 dark:text-slate-100">How this chart works</Text>
+      <Text className="text-gray-500 dark:text-slate-400">
+        The coloured square where two psychoactives intersect on the grid is coded to show their combination risk.
+        Each square also shows the risk&apos;s icon.
       </Text>
-      <View className="rounded-lg bg-gray-50">
-        <Text>Risk = danger or hazard</Text>
-        <Text>Synergy = increased effects, or new effects</Text>
-        <Text>Decrease = reduced effects</Text>
-      </View>
-      <View className="m-1 text-gray-800">
-        <Text className="text-xl font-bold">
-          Psychoactive Combination Matrix
-        </Text>
-        <Text className="text-md font-bold">What this chart tells you</Text>
-        <Text className="text-gray-500 mb-6">
-          How risky it is when you combine two psychoactives.
-        </Text>
-        <Text className="text-md font-bold">How this chart works</Text>
-        <Text className="text-gray-500">
-          The coloured square where two psychoactives intersect on the grid is
-          coded to show their combination risk.
-        </Text>
-        <Text className="text-gray-500">
-          Select psychoactives below to show them on the grid, or select
-          psychoactives or combinations in the chart to learn more.
-        </Text>
-      </View>
-    </Fragment>
+      <Text className="mt-2 text-gray-500 dark:text-slate-400">
+        Choose psychoactives with the picker to show them on the grid, or tap psychoactives or combinations in the
+        chart to learn more.
+      </Text>
+    </View>
   );
 });
 
