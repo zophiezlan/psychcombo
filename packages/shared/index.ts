@@ -1,3 +1,4 @@
+export * from "./risk_info";
 export function combo(list: Iterable<unknown> | null | undefined) {
   let subs = [...new Set(list)];
   subs.sort();

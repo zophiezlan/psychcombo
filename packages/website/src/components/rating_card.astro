@@ -1,18 +1,12 @@
 ---
 import { LOW_CONFIDENCE_ICON, RISK_INFO } from "@src/risk_info";
-import { risk_to_bg } from "shared";
+import { CONFIDENCE_INFO, risk_to_bg } from "shared";
 
 const { risk, conf } = Astro.props;
 
-const confidences = {
-  "Low confidence": { level: 1, label: "Low confidence", text: "This risk rating could be wrong, we don't know much about this combination." },
-  "Medium confidence": { level: 2, label: "Medium confidence", text: "We're pretty sure this risk rating is right, but we aren't certain." },
-  "High confidence": { level: 3, label: "High confidence", text: "There is good evidence to support the risk rating of this combination." },
-};
-
 const rated = risk in RISK_INFO && risk !== "unknown";
 const r = RISK_INFO[rated ? risk : "unknown"];
-const c = rated ? confidences[conf] : undefined;
+const c = rated ? CONFIDENCE_INFO[conf] : undefined;
 ---
 
 <section class="not-prose my-6 overflow-hidden rounded-xl border border-slate-300 shadow-sm dark:border-slate-600" aria-label="Risk rating">
