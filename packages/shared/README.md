@@ -29,9 +29,18 @@ import risksData from "shared/risks.json";
 ## Contents
 
 - **index.ts** - Main module with utility functions
+- **risk_info.ts** - Risk levels' labels, meanings and icons, and confidence levels' text
 - **combos.json** - Combination data
 - **risks.json** - Risk assessment data
 - **psychoactives.json** - Psychoactive substances data
+- **structures.json** - Chemical structure SVGs, keyed by substance
+
+The JSON files are the mobile app's bundled snapshot of the website content. Regenerate them, and the app's
+photos in `packages/mobile/assets/images/_astro`, after changing content or ratings:
+
+```bash
+npm run app-data --workspace website
+```
 
 ## Development
 

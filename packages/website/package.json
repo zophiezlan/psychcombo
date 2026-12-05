@@ -14,6 +14,7 @@
     "type-check": "npx tsc --noEmit",
     "gen": "npx tsx ./src/genimg.ts",
     "structures": "npx tsx ./src/genstructures.ts",
+    "app-data": "npx tsx ./src/exportappdata.ts",
     "ratings": "npx tsx ./src/ratings/cli.ts"
   },
   "dependencies": {
