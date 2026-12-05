@@ -9,3 +9,4 @@ coverage
 .turbo
 screenshots
 packages/website/.wrangler
+*.swp
