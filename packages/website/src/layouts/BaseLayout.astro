@@ -7,6 +7,9 @@ import "@src/styles/global.css";
 import logo from "/src/assets/logo.png";
 const { pageTitle, metaDescription } = Astro.props;
 let logo_data = await getImage({ src: logo, width: 32, format: "png" });
+let share_image = await getImage({ src: logo, format: "png" });
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const share_image_url = new URL(share_image.src, Astro.site).href;
 ---
 
 <html lang="en">
@@ -14,11 +17,22 @@ let logo_data = await getImage({ src: logo, width: 32, format: "png" });
     <meta charset="utf-8" />
     <link rel="icon" type="image/png" href={logo_data.src} />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="4B0082" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#101828" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
     {metaDescription && <meta name="description" content={metaDescription} />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PsychCombo" />
+    <meta property="og:title" content={pageTitle} />
+    {metaDescription && <meta property="og:description" content={metaDescription} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={share_image_url} />
+    <meta property="og:image:width" content={String(share_image.attributes.width)} />
+    <meta property="og:image:height" content={String(share_image.attributes.height)} />
+    <meta property="og:image:alt" content="PsychCombo logo" />
+    <meta name="twitter:card" content="summary" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <ClientRouter fallback="none" />
     <script is:inline>

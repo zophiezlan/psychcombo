@@ -34,7 +34,7 @@ export async function GET({}) {
     background_color: "#3367D6",
     display: "standalone",
     scope: "/",
-    theme_color: "#3367D6",
+    theme_color: "#101828",
     description: "Psychoactive safety",
   };
   return new Response(JSON.stringify(out));
