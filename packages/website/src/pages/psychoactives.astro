@@ -5,7 +5,7 @@ import { linkify } from "shared";
 import SubstanceCard from "@src/components/substance_card.astro";
 import { card_structure } from "@src/structures";
 import { getCollection } from "astro:content";
-const pageTitle = "Psychs";
+const pageTitle = "Psychoactives";
 const unsorted_substances = await getCollection("psychoactives");
 let idx = {};
 for (let sub of unsorted_substances) {

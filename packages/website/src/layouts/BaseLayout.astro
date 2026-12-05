@@ -20,7 +20,7 @@ const share_image_url = new URL(share_image.src, Astro.site).href;
     <meta name="theme-color" content="#101828" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <title>{pageTitle}</title>
+    <title>{`${pageTitle} | PsychCombo`}</title>
     {metaDescription && <meta name="description" content={metaDescription} />}
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />

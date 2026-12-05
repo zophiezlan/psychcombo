@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@src/layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-const pageTitle = "Combos";
+const pageTitle = "Image Credits";
 const psychs = await getCollection("psychoactives");
 const psychsWithCaption = psychs.filter(
   (item) => item.data && item.data.image_caption && !item.data.structure?.replaces_image
