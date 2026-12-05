@@ -9,5 +9,11 @@
   "exports": {
     ".": "./index.ts",
     "./*": "./*"
+  },
+  "scripts": {
+    "test": "tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.5"
   }
 }

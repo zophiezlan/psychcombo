@@ -1,0 +1,30 @@
+name: Data checks
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  push:
+    branches: [ "dev" ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22.x
+        cache: 'npm'
+    - run: npm ci
+    - name: Test the shared rating lookup and shipped data
+      run: npm test --workspace shared
+    - name: Check every substance page is rated
+      run: npm test --workspace website
+    - name: Validate the rating sources
+      run: npm run ratings --workspace website -- validate
+    - name: Check the app's data matches the website
+      run: |
+        npm run app-data --workspace website
+        git diff --exit-code -- packages/shared
