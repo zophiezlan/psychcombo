@@ -224,6 +224,26 @@ export function withConfidence(
   return out;
 }
 
+export function withRisk(
+  json: Record<string, unknown>,
+  ratings: Ratings,
+): Record<string, unknown> {
+  const levels = (json.risk_levels as string[] | undefined) ?? [...RISK_CODES];
+  const lists: Record<string, [string, string][]> = Object.fromEntries(levels.map((l) => [l, []]));
+  for (const [key, rating] of Object.entries(ratings.pairs)) {
+    if (!rating.risk) continue;
+    const [a, b] = splitKey(key);
+    (lists[rating.risk] ??= []).push([ratings.substances[a], ratings.substances[b]]);
+  }
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(json)) {
+    out[key] = key in lists ? lists[key] : value;
+  }
+  out.risk_levels = [...new Set([...levels, ...Object.keys(lists)])];
+  for (const [level, pairs] of Object.entries(lists)) out[level] ??= pairs;
+  return out;
+}
+
 function frontmatter(text: string): Record<string, unknown> {
   const match = text.replace(/^﻿/, "").match(/^---\r?\n([\s\S]*?)\r?\n---/);
   return match ? (YAML.parse(match[1]) ?? {}) : {};

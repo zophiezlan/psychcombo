@@ -92,6 +92,41 @@ describe("shipped ratings", () => {
   });
 });
 
+describe("author's ratings", () => {
+  const expected: [string, string, string][] = [
+    ["5-MeO-DMT", "MAOIs", "SR"],
+    ["MAOIs", "MDMA", "SR"],
+    ["Amphetamines", "MAOIs", "GR"],
+    ["Benzodiazepines", "GBL", "SR"],
+    ["Alcohol", "Benzodiazepines", "SR"],
+    ["Alcohol", "Opioids", "SR"],
+    ["Benzodiazepines", "Opioids", "SR"],
+    ["Beta blockers", "ACE inhibitors / ARBs", "GR"],
+    ["Alcohol", "Cannabis species", "LRS"],
+    ["LSD", "Psilocybe species", "LRS"],
+    ["Caffeine", "Nicotine", "LRS"],
+    ["GHB", "Opioids", "SR"],
+    ["Alcohol", "GHB", "SR"],
+    ["MAOIs", "SSRIs", "SR"],
+    ["SSRIs", "Tramadol", "SR"],
+    ["Cannabis species", "Ketamine", "LRS"],
+    ["Cocaine", "Ketamine", "MR"],
+    ["Insulin", "Metformin", "MR"],
+  ];
+
+  test("keeps known ratings on the pairs they were given to", () => {
+    const wrong = expected
+      .filter(([a, b, level]) => risk([a, b], risks) !== level)
+      .map(([a, b, level]) => `${a} + ${b}: expected ${level}, got ${risk([a, b], risks)}`);
+    assert.deepEqual(wrong, [], "ratings may have been shifted onto neighbouring pairs");
+  });
+
+  test("gives no confidence to a pair without a risk rating", () => {
+    const bad = appPairs().filter((pair) => risk(pair, risks) === "unknown" && confidence(pair, risks) !== "unknown");
+    assert.deepEqual(bad, []);
+  });
+});
+
 describe("app data", () => {
   test("has a substance for every rated drug and a rated drug for every substance", () => {
     const drugs = risks.drugs.map(linkify).sort();

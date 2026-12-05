@@ -24,6 +24,10 @@ jobs:
       run: npm test --workspace website
     - name: Validate the rating sources
       run: npm run ratings --workspace website -- validate
+    - name: Check the shipped ratings match the rating matrices
+      run: |
+        npm run ratings --workspace website -- write
+        git diff --exit-code -- packages/website/public/risks.json
     - name: Check the app's data matches the website
       run: |
         npm run app-data --workspace website

@@ -46,6 +46,9 @@ export function risk(list: any, data: { [x: string]: any }) {
 }
 
 export function confidence(list: any, data: { [x: string]: any }) {
+  if (risk(list, data) === "unknown") {
+    return "unknown";
+  }
   return level_of(list, data, "conf_levels");
 }
 function strip_weird_chars(str: string) {

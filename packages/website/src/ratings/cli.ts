@@ -8,15 +8,15 @@ import {
   loadLegacyRisks,
   loadPages,
   parseMatrixTsv,
-  parsePairLists,
   RISK_CODES,
   withConfidence,
+  withRisk,
 } from "./model";
 import { validate, validationMarkdown } from "./validate";
 
 const PATHS = {
   confidence: "tsv/conf-full.tsv",
-  risk: "public/risks-only.json",
+  risk: "tsv/risks-full.tsv",
   current: "public/risks.json",
   pages: "src/content/psychoactives",
   combos: "src/content/combos",
@@ -30,7 +30,7 @@ function write(file: string, text: string) {
 }
 
 function main(command: string) {
-  const risk = parsePairLists(PATHS.risk, "risk_levels", (l) => l, RISK_CODES);
+  const risk = parseMatrixTsv(PATHS.risk, RISK_CODES);
   const confidence = parseMatrixTsv(PATHS.confidence, CONF_CODES);
   const ratings = combineRatings(risk, confidence);
   const sourceIssues = [...risk.issues, ...confidence.issues];
@@ -70,14 +70,14 @@ function main(command: string) {
     for (const line of diffSummary(diff)) console.log(`  ${line}`);
   }
 
-  if (command === "write-confidence") {
+  if (command === "write") {
     const json = JSON.parse(fs.readFileSync(PATHS.current, "utf8"));
-    write(PATHS.current, JSON.stringify(withConfidence(json, ratings), null, 2));
-    console.log(`Replaced the confidence ratings in ${PATHS.current} with those from ${PATHS.confidence}`);
+    write(PATHS.current, JSON.stringify(withConfidence(withRisk(json, ratings), ratings), null, 2));
+    console.log(`Replaced the ratings in ${PATHS.current} with those from ${PATHS.risk} and ${PATHS.confidence}`);
   }
 
-  if (!["build", "validate", "diff", "all", "write-confidence"].includes(command)) {
-    console.error("Usage: ratings [build|validate|diff|all|write-confidence]");
+  if (!["build", "validate", "diff", "all", "write"].includes(command)) {
+    console.error("Usage: ratings [build|validate|diff|all|write]");
     exitCode = 2;
   }
   process.exit(exitCode);

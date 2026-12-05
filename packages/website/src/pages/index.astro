@@ -32,8 +32,8 @@ for (let i = 0; i < ordering.length; i++) {
     let pair = [ordering[i], ordering[j]];
     let r = risk(pair, data);
     let low = confidence(pair, data) === "Low confidence";
-    if (r !== "unknown" || low) {
-      ratings.push(`${pair_key(pair)}:${r === "unknown" ? "" : r}${low ? "!" : ""}`);
+    if (r !== "unknown") {
+      ratings.push(`${pair_key(pair)}:${r}${low ? "!" : ""}`);
     }
   }
 }

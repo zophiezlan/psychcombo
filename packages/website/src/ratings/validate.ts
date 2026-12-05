@@ -102,7 +102,7 @@ export function checkFamilies(ratings: Ratings, pages: Page[]): Issue[] {
         if (!groupRisk || !memberRisk) continue;
         if (RISK_RANK[memberRisk] >= RISK_RANK.MR && RISK_RANK[groupRisk] < RISK_RANK[memberRisk]) {
           issues.push({
-            level: "warning",
+            level: "error",
             check: "family-consistency",
             message: `${name(group)} + ${name(other)} is ${RISK_LABELS[groupRisk]}, but ${name(member)} + ${name(other)} is ${RISK_LABELS[memberRisk]}`,
           });
