@@ -41,12 +41,13 @@ const ModalPicker = ({
       onRequestClose={() => setModalVisible(false)}
     >
       <SafeAreaView className="flex-1 bg-white dark:bg-slate-950">
-        <Pressable className="m-2 rounded-lg bg-violet-500 p-2" onPress={() => setModalVisible(false)}>
+        <Pressable accessibilityRole="button" className="m-2 rounded-lg bg-violet-500 p-2" onPress={() => setModalVisible(false)}>
           <Text className="text-center font-bold text-white">Hide Picker</Text>
         </Pressable>
         <View className="mx-2 mb-2 flex-row flex-wrap items-center justify-between gap-2">
           <CategoryFilter value={filter} onChange={setFilter} />
           <Pressable
+            accessibilityRole="button"
             onPress={reset}
             disabled={isDefault}
             className={`rounded-lg border border-gray-400 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 ${isDefault ? "opacity-50" : ""}`}

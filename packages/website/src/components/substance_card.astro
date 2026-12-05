@@ -3,7 +3,8 @@ import { Image } from "astro:assets";
 import { risk_info } from "@src/risk_info";
 import { risk_to_bg } from "shared";
 
-const { href, title, image, alt, risk, category, structure } = Astro.props;
+const { href, title, image, alt, risk, category, structure, heading = "h3" } = Astro.props;
+const Heading = heading;
 const info = risk ? risk_info(risk) : undefined;
 ---
 
@@ -19,10 +20,10 @@ const info = risk ? risk_info(risk) : undefined;
     ]}
   >
     {info && <span class="mt-0.5 h-5 w-5 shrink-0" set:html={info.icon} />}
-    <h3 class="min-w-0 text-sm font-bold leading-snug break-words hyphens-auto sm:text-base">
+    <Heading class="min-w-0 text-sm font-bold leading-snug break-words hyphens-auto sm:text-base">
       {title}
       {info && <span class="sr-only">: {info.label}</span>}
-    </h3>
+    </Heading>
   </div>
   {
     structure ? (

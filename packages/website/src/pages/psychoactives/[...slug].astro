@@ -34,7 +34,7 @@ if (entry.data.title.toLowerCase().endsWith('species')) {
 <BaseLayout pageTitle={entry.data.title} metaDescription={`Psychoactives information. This is the page for harm reduction to learn about safety risks for ${entry.data.title}, ${(entry.data.family_members||[]).concat(entry.data.aka||[]).join(', ')}`}>
 
   <article class="prose lg:prose-xl mx-auto dark:prose-invert">
-    <h2> {entry.data.title} </h2>
+    <h1> {entry.data.title} </h1>
     {structure?.replaces_image ? (
       <StructureFigure entry={entry} />
     ) : (
@@ -83,7 +83,7 @@ if (entry.data.title.toLowerCase().endsWith('species')) {
     <h2>{entry.data.duration_chart_title}</h2>
     <Chart label={entry.data.duration_chart_title} data={entry.data.duration_chart} />
     <table><thead><tr>
-     <th></th>
+     <th><span class="sr-only">Stage</span></th>
      <th>Duration</th></tr></thead>
      <tbody>
        <tr><td>Total</td><td>{entry.data.duration_chart.total}</td></tr>
@@ -107,7 +107,7 @@ if (entry.data.title.toLowerCase().endsWith('species')) {
         href={`${import.meta.env.BASE_URL}combos/${linkify(combo([substance.id, value]))}/`}
         title={substance.data.title}
         image={substance.data.image_location}
-        alt={substance.data.image_caption ?? substance.data.title}
+        alt={substance.data.image_caption ?? ""}
         risk={risk([entry.id, substance.id], data)}
         structure={card_structure(substance)}
       />

@@ -12,6 +12,7 @@ const psychsWithCaption = psychs.filter(
   pageTitle={pageTitle}
   metaDescription={"Psychoactive Combination Safety Matrix. This is a resource for harm reduction to learn about safety risks of combining drugs, substances, entheogens and other psychoactives"}
 >
+  <h1 class="text-xl font-bold mb-4">Image Credits</h1>
   {
     psychsWithCaption.map((item) => (
       <Fragment key={item}><div>{item.data.image_caption}</div></Fragment>

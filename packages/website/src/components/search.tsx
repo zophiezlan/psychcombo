@@ -146,7 +146,9 @@ export default class Search extends Component<SearchProps, SearchState> {
               </div>
             )}
             {value != "" && (
-              <div
+              <button
+                type="button"
+                aria-label="Clear search"
                 onClick={this.clearInput}
                 class="absolute inset-y-0 left-0 flex items-center pl-3 "
               >
@@ -157,6 +159,7 @@ export default class Search extends Component<SearchProps, SearchState> {
                   viewBox="0 0 24 24"
                   stroke-width="1.5"
                   stroke="currentColor"
+                  aria-hidden="true"
                 >
                   <path
                     stroke-linecap="round"
@@ -164,7 +167,7 @@ export default class Search extends Component<SearchProps, SearchState> {
                     d="M6 18L18 6M6 6l12 12"
                   />
                 </svg>
-              </div>
+              </button>
             )}
             <input
               value={value}

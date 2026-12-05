@@ -104,10 +104,11 @@ const App = () => {
         />
 
         <View className="m-2 flex-row gap-2">
-          <Pressable className="flex-1 rounded-lg bg-violet-500 p-2" onPress={() => setModalVisible(true)}>
+          <Pressable accessibilityRole="button" className="flex-1 rounded-lg bg-violet-500 p-2" onPress={() => setModalVisible(true)}>
             <Text className="text-center font-bold text-white">Show Picker</Text>
           </Pressable>
           <Pressable
+            accessibilityRole="button"
             onPress={reset}
             disabled={isDefault}
             className={`rounded-lg border border-gray-400 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 ${isDefault ? "opacity-50" : ""}`}

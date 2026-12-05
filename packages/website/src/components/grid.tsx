@@ -158,14 +158,15 @@ class GridTable extends Component<GridTableProps, GridTableState> {
       }
     }
     let head_cell = `${CELL} sticky bg-white dark:bg-slate-900 font-normal`;
-    let head_link = "block h-full w-full font-medium text-black underline hover:no-underline dark:text-slate-100";
+    let head_link = "flex h-full w-full items-center justify-center font-medium text-black underline hover:no-underline dark:text-slate-100";
     return (
-      <div class="max-h-[75vh] overflow-auto border-2 border-slate-900 bg-white [--cell:3.75rem] [--head:6rem] sm:[--cell:9rem] sm:[--head:9rem] dark:border-slate-500 dark:bg-slate-900 print:max-h-none print:overflow-visible">
+      <div class="relative max-h-[75vh] overflow-auto border-2 border-slate-900 bg-white [--cell:3.75rem] [--head:6rem] sm:[--cell:9rem] sm:[--head:9rem] dark:border-slate-500 dark:bg-slate-900 print:max-h-none print:overflow-visible">
         <table
-          class="border-separate border-spacing-0 table-fixed text-[11px] leading-tight sm:text-sm sm:leading-normal md:text-base lg:text-lg"
+          class="border-separate border-spacing-0 table-fixed text-sm lg:text-lg max-sm:text-[11px] max-sm:leading-tight"
           style={{ width: `max(100%, calc(var(--head) + ${psychs.length} * var(--cell)))` }}
           id="safety_grid"
         >
+          <caption class="sr-only">Risk of combining each pair of chosen psychoactives</caption>
           <tbody>
             <tr class="topkey">
               <th class={`${head_cell} top-0 left-0 z-30 h-12 w-[var(--head)]`}>Grid</th>
@@ -182,7 +183,7 @@ class GridTable extends Component<GridTableProps, GridTableState> {
             {psychs.map((row: string) => (
               <Fragment key={row}>
                 <tr>
-                  <th class={`${head_cell} left-0 z-10 h-12 text-left`}>
+                  <th class={`${head_cell} left-0 z-10 h-12 text-center`}>
                     <a href={href([row])} class={head_link}>
                       {title([row], psych_data)}
                     </a>
@@ -205,19 +206,30 @@ class GridTable extends Component<GridTableProps, GridTableState> {
                             {r.low_confidence && <span class="h-4 w-4" dangerouslySetInnerHTML={{ __html: LOW_CONFIDENCE_ICON }} />}
                             {!info && "—"}
                           </a>
-                          <span class="hidden sm:block">
-                            {r.low_confidence && (
-                              <span
-                                class="inline-block h-6 w-6"
-                                title="Low confidence in this rating"
-                                dangerouslySetInnerHTML={{ __html: LOW_CONFIDENCE_ICON }}
-                              />
+                          <span class="hidden sm:block text-center">
+                            {(info || r.low_confidence) && (
+                              <span class="flex justify-center gap-0.5">
+                                {info && <span class="h-6 w-6" dangerouslySetInnerHTML={{ __html: info.icon }} />}
+                                {r.low_confidence && (
+                                  <span
+                                    class="h-6 w-6"
+                                    title="Low confidence in this rating"
+                                    dangerouslySetInnerHTML={{ __html: LOW_CONFIDENCE_ICON }}
+                                  />
+                                )}
+                              </span>
                             )}
                             <a
                               href={href([row, col])}
                               class="block h-full w-full font-medium text-current underline hover:no-underline"
                             >
                               {name}
+                              {info && (
+                                <span class="sr-only">
+                                  : {info.label}
+                                  {r.low_confidence ? ", low confidence" : ""}
+                                </span>
+                              )}
                             </a>
                           </span>
                         </td>
@@ -318,7 +330,7 @@ export default class Grid extends Component<GridProps, GridState> {
     } else {
       checked_boxes = checked_boxes.filter((item: string) => item !== target);
     }
-    this.setState({ checked_boxes });
+    this.setState({ checked_boxes }, () => document.getElementById(target)?.focus());
   };
 
   render(i: GridProps, { value, filter }: GridState): preact.ComponentChild {
@@ -373,7 +385,9 @@ export default class Grid extends Component<GridProps, GridState> {
               </div>
             )}
             {value != "" && (
-              <div
+              <button
+                type="button"
+                aria-label="Clear search"
                 onClick={this.clearInput}
                 class="absolute inset-y-0 left-0 flex items-center pl-3 print:hidden"
               >
@@ -384,6 +398,7 @@ export default class Grid extends Component<GridProps, GridState> {
                   viewBox="0 0 24 24"
                   stroke-width="1.5"
                   stroke="currentColor"
+                  aria-hidden="true"
                 >
                   <path
                     stroke-linecap="round"
@@ -391,7 +406,7 @@ export default class Grid extends Component<GridProps, GridState> {
                     d="M6 18L18 6M6 6l12 12"
                   />
                 </svg>
-              </div>
+              </button>
             )}
             <input
               value={value}
@@ -437,7 +452,7 @@ export default class Grid extends Component<GridProps, GridState> {
             <Fragment key={item.slug}>
               <li>
                 <input
-                  class="filter_check hidden peer"
+                  class="filter_check sr-only peer"
                   id={item.slug}
                   type="checkbox"
                   value={item.slug}
@@ -446,7 +461,7 @@ export default class Grid extends Component<GridProps, GridState> {
                   onClick={this.toggle}
                 />
                 <label
-                  class="flex h-full w-full cursor-pointer flex-col gap-2 rounded-lg border-2 border-gray-300 bg-white p-3 text-gray-900 hover:border-gray-500 peer-checked:border-blue-600 peer-checked:bg-gray-700 peer-checked:text-white dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-400 dark:peer-checked:border-blue-400 dark:peer-checked:bg-blue-950"
+                  class="flex h-full w-full cursor-pointer flex-col gap-2 rounded-lg border-2 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue-600 border-gray-300 bg-white p-3 text-gray-900 hover:border-gray-500 peer-checked:border-blue-600 peer-checked:bg-gray-700 peer-checked:text-white dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-400 dark:peer-checked:border-blue-400 dark:peer-checked:bg-blue-950"
                   for={item.slug}
                 >
                   <div class="flex h-full flex-col gap-2">
@@ -460,7 +475,7 @@ export default class Grid extends Component<GridProps, GridState> {
                       />
                     ) : (
                       <img
-                        alt={item.img_capt}
+                        alt=""
                         class="mt-auto aspect-[4/3] w-full rounded-md bg-white object-contain p-1"
                         decoding="async"
                         loading="lazy"

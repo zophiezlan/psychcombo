@@ -4,5 +4,5 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @utility bg-stripes {
-  background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgb(255 255 255 / 0.75) 6px 12px);
+  background-image: repeating-linear-gradient(135deg, transparent 0 1px, rgb(255 255 255 / 0.50) 6px 12px);
 }

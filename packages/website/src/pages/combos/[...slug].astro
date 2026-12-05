@@ -52,7 +52,7 @@ const title = `${psych1_info.data.title} + ${psych2_info.data.title}`;
   metaDescription={`Psychoactives information. This is the page for harm reduction to learn about safety risks for the combination of ${title}`}
 >
   <article class="prose lg:prose-xl mx-auto dark:prose-invert">
-    <h2>{title}</h2>
+    <h1>{title}</h1>
     <RatingCard
       risk={risk([psych1, psych2], data)}
       conf={confidence([psych1, psych2], data)}

@@ -28,6 +28,7 @@ const filters = [
   pageTitle={pageTitle}
   metaDescription={"Psychoactives information. This is a resource for harm reduction to learn about safety risks of drugs, substances, entheogens and other psychoactives"}
 >
+  <h1 class="sr-only">Psychoactives</h1>
   <div class="mx-auto mb-4 flex max-w-screen-xl">
     <div role="group" aria-label="Show" class="inline-flex overflow-hidden rounded-lg border border-gray-400 dark:border-slate-600">
       {
@@ -51,9 +52,10 @@ const filters = [
           href={`${import.meta.env.BASE_URL}psychoactives/${substance.id}/`}
           title={substance.data.title}
           image={substance.data.image_location}
-          alt={substance.data.image_caption ?? substance.data.title}
+          alt={substance.data.image_caption ?? ""}
           category={substance.data.category}
           structure={card_structure(substance)}
+          heading="h2"
         />
       ))
     }
